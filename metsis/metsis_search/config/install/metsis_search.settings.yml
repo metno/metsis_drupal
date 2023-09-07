@@ -56,6 +56,6 @@ map_pins_b: true
 ***REMOVED***
 ***REMOVED***
 ***REMOVED***
-pywps_service: 'https://bokeh.metsis-api.met.no/TS-Plot'
+pywps_service: 'localhost'
 map_wms_layers_skip: ''
 score_parent: 0
