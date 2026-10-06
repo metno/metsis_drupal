@@ -1,0 +1,7 @@
+name: "NBS Extensions"
+type: module
+description: "NBS-specific extensions for METSIS"
+package: METNO
+core_version_requirement: ^11.4 || ^12
+dependencies:
+  - metsis_drupal:metsis_drupal
