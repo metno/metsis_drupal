@@ -155,23 +155,31 @@ thumbnail_lazy:
     - lazy/lazysizes
 
 gcmd:
-  version: 1.1.0
+  version: 1.1.1
   css:
     theme:
       css/gcmd.css: {}
   js:
     js/gcmd.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
 
 export:
-  version: 1.1.0
+  version: 1.1.1
   js:
     js/export.js: {}
+  dependencies:
+    - core/jquery
+    - core/once
+    - core/drupal
+    - core/drupalSettings
 
 parent_filter:
-  version: 1.1.0
+  version: 1.1.1
   js:
     js/remove_parent_filter.js: {}
-  depedencies:
+  dependencies:
     - core/jquery
     - core/once
     - core/drupal

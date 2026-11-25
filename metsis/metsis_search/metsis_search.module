@@ -1005,6 +1005,21 @@ function metsis_search_update_10310() {
   $config->save();
 }
 
+
+/**
+ * Implements hook_views_data().
+ */
+function metsis_search_views_data() {
+  $data['views']['metsis_search_parent_info'] = [
+    'title' => t('Show info about parent'),
+    'help' => t('Render info about the parent dataset.'),
+    'area' => [
+      'id' => 'metsis_search_parent_info',
+    ],
+  ];
+  return $data;
+}
+
 /*
 // Load the View entity using the ViewEntityInterface storage class.
 $viewStorage = \Drupal::entityTypeManager()->getStorage('view');
