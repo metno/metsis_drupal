@@ -85,9 +85,9 @@ class FeatureTypeLookupService {
     catch (ClientException $e) {
       // Handle 4xx errors.
       if ($e->getResponse()->getStatusCode() === 423) {
-         if (Settings::get('environment') === 'development') {
+        if (Settings::get('environment') === 'development') {
           $this->getLogger()->warning('Invalid OPeNDAP featureTypeLookup url: @url', ['@url' => $url]);
-         }
+        }
       }
       else {
         if (Settings::get('environment') === 'development') {

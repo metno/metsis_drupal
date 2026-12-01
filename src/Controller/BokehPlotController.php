@@ -46,10 +46,6 @@ class BokehPlotController extends ControllerBase {
   public function getPlot(Request $request): array {
     $url = $request->query->get('url');
     $featureType = $request->query->get('feature_type');
-    $this->getLogger()->debug('BokehPlotController: @url and @type', [
-      '@url' => $url,
-      '@type' => $featureType,
-    ]);
 
     // Validate required parameters.
     if (empty($url)) {

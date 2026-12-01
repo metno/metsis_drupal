@@ -12,7 +12,14 @@ props:
       type: array
       title: Citations
       description: List of normalized dataset citation entries.
-      default: [ "https://example.com", 'https://example.org', 'true', 'Some text']
+      default:
+        - fields:
+            - label: Title
+              value: Example dataset
+          resource_url: ""
+          resource_is_doi: false
+          resource_label: Resource
+          citation_text: Example dataset.
       items:
         type: object
         required:

@@ -1,4 +1,5 @@
 netcdf_modal:
+  version: 4.0.0
   js:
     js/netcdf-modal.js: {}
   dependencies:

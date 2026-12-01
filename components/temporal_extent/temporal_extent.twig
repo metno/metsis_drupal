@@ -4,7 +4,7 @@
 
 {% if short_notation %}
   <span {{ attributes.addClass('temporal-extent-short') }}>
-    {{- start_date |default -}}
+    {{- start_date|default -}}
     {%- if end_date %} {{ 'to'|t }} {{ end_date }}{% endif -%}
   </span>
 {% else %}

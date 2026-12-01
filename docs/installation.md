@@ -38,9 +38,9 @@ vendor/bin/drush cr
 ```
 
 Drupal enables required modules and imports default configuration from
-[`config/install`](../config/install). The module grants anonymous users
-`access metsis metadata export` on installation; review this permission for
-your deployment.
+[`config/install`](../config/install). On installation the module grants
+anonymous and authenticated users `access metsis metadata export`; review
+this permission for your deployment. Existing installations are not changed.
 
 ## 3. Configure search
 

@@ -38,13 +38,15 @@ class MetsisDrupalInstallUninstallTest extends KernelTestBase {
   public function testInstallUninstall() {
     // Ensure the module is installed.
     $this->assertTrue(\Drupal::moduleHandler()->moduleExists('metsis_drupal'), 'metsis_drupal module is installed.');
-    Role::create(['id' => 'anonymous', 'label' => 'Anonymous'])->save();
+    Role::create(['id' => 'anonymous', 'label' => 'Anonymous', 'permissions' => ['access content']])->save();
+    Role::create(['id' => 'authenticated', 'label' => 'Authenticated', 'permissions' => ['access content']])->save();
     \Drupal::moduleHandler()->loadInclude('metsis_drupal', 'install');
     metsis_drupal_install();
-    $this->assertTrue(
-      \Drupal::entityTypeManager()->getStorage('user_role')->load('anonymous')->hasPermission('access metsis metadata export'),
-      'Anonymous users have access to METSIS metadata export after module installation.',
-    );
+    foreach (['anonymous', 'authenticated'] as $role_id) {
+      $role = \Drupal::entityTypeManager()->getStorage('user_role')->load($role_id);
+      $this->assertTrue($role->hasPermission('access metsis metadata export'), "$role_id users have access to METSIS metadata export after installation.");
+      $this->assertTrue($role->hasPermission('access content'), "$role_id users retain existing permissions.");
+    }
 
     // Create a dummy Search API server config
     // to simulate what the module would create .

@@ -979,6 +979,74 @@ Run `date` first. Add new entries at top. Include file paths, module names, conf
 ```
 [Add entries here - newest first]
 
+2026-12-01 | TASK: Prepared 4.0.0 release metadata, fresh-install export roles, and SDC citation preview
+           | FILES: metsis_drupal.libraries.yml, metsis_drupal.install, modules/{dynamic_landing_pages,nbs_extensions}/*.yml, components/dataset_citation/dataset_citation.component.yml, tests/src/{Kernel/MetsisDrupalInstallUninstallTest,Unit/SdcComponentsTest}.php, README.md, docs/{installation,development/README}.md, DISCUSSIONS_LOG.md
+           | NOTE: Versions are maintained manually; both built-in roles receive export access on installation only. QA findings are for separate review; existing worktree changes and Vite assets were preserved.
+
+2026-12-01 | TASK: Reduced SDC Devel findings while preserving component contracts
+           | FILES: components/{temporal_extent,doi,metadata_person_link,personnel_card}, tests/src/Unit/SdcComponentsTest.php, docs/development/README.md, DISCUSSIONS_LOG.md
+           | NOTE: Defined checks preserve false/null defaults; the personnel preview uses the existing organization fallback. Five required data props intentionally lack fabricated defaults and remain reported by SDC Devel.
+
+2026-12-01 | TASK: Upgraded map app Preact from 10.29.8 to 11.2.0
+           | FILES: js/metsis/package{,-lock}.json, README.md, docs/development/README.md, DISCUSSIONS_LOG.md
+           | NOTE: Rebuilt both Vite apps; verified result-map projection and remount plus bbox drawing and submitted coordinates. The existing temporal-format unit test fails before and after the upgrade; no active configuration changes
+
+2026-11-30 | TASK: Restricted search timing and profiler logs to DDEV or explicit Drupal development settings
+           | FILES: src/Utility/MetsisProfiling.php, metsis_drupal.module, src/EventSubscriber/{SearchApiSolrSubscriber,SolariumRequestTimingSubscriber}.php, tests/src/Unit/MetsisProfilingTest.php, README.md, docs/development/README.md, DISCUSSIONS_LOG.md
+           | NOTE: Shared uncached boolean environment guard skips timers and response diagnostics in production; query alterations and ordinary warnings/errors remain unchanged; no active configuration changes
+
+2026-10-27 | PROBLEM/SOLUTION: Fixed black-on-black default-row export/download popovers in d8w3css
+           | FILES: css/metsis_default_row_layout.css, tests/modules/metsis_map_test/metsis_map_test.module, tests/src/FunctionalJavascript/MetsisMapsTest.php, README.md, docs/search-and-views.md, DISCUSSIONS_LOG.md
+           | NOTE: Paired Canvas/CanvasText panel colors preserve transparent option contrast; real row-plugin fixtures verify normal/focused text at desktop/mobile widths in Solo and d8w3css; no active configuration changes
+
+2026-10-27 | PROBLEM/SOLUTION: Fixed d8w3css search sidebar and front-page exposed-form block while preserving Solo layouts
+           | FILES: css/metsis_{search_layout,search_exposed_form_block,date_range_filter}.css, components/search_box/search_box.css, tests/src/FunctionalJavascript/MetsisMapsTest.php, README.md, docs/{search-and-views,development/README}.md, DISCUSSIONS_LOG.md
+           | NOTE: Scoped stacked sidebar filters, theme-independent block wrappers, nonwrapping column contents, full-cell dates, and search-icon alignment; isolated cross-theme responsive/AJAX coverage; no active theme or filter configuration changes
+
+2026-10-26 | TASK: Enforced Honeypot trap and timing protection on METSIS-index exposed forms and metadata export
+           | FILES: src/Hook/HoneypotHooks.php, metsis_drupal.services.yml, tests/src/{Unit/Hook,Kernel}/HoneypotHooksTest.php, tests/src/Unit/Plugin/Block/MetsisSearchExposedFormBlockTest.php, tests/src/Kernel, tests/src/FunctionalJavascript/MetsisMapsTest.php, README.md, docs/{search-and-views,metadata}.md, DISCUSSIONS_LOG.md
+           | NOTE: Index-based detection includes custom Views and the search block; initial GET/deep links skip timer validation only; standard Honeypot settings/bypass preserved; no active configuration changes
+
+2026-10-23 | PROBLEM/SOLUTION: Put the exposed temporal predicate above both date inputs
+           | FILES: src/Plugin/views/filter/MetsisSolrDateRangeFilter.php, css/metsis_date_range_filter.css, metsis_drupal.libraries.yml, tests/modules/metsis_map_test/metsis_map_test.module, tests/src/{FunctionalJavascript/MetsisMapsTest,Unit/Plugin/views/filter/MetsisExposedFiltersTest}.php, README.md, docs/search-and-views.md, DISCUSSIONS_LOG.md
+           | NOTE: Overrides Solo range flex layout with a semantic plugin-attached grid; exposed/fixed operators, custom identifiers, mobile widths and AJAX verified; live temporal settings unchanged
+
+2026-10-23 | PROBLEM/SOLUTION: Stabilized bbox input layouts with and without tabs and predicates
+           | FILES: css/metsis_bbox_map_filter.css, src/Plugin/views/filter/MetsisSolrBboxFilter.php, templates/forms/fieldset--metsis-bbox-filter.html.twig, tests/src/{FunctionalJavascript/MetsisMapsTest,Unit/Plugin/views/filter/MetsisExposedFiltersTest}.php, README.md, docs/maps.md, DISCUSSIONS_LOG.md
+           | NOTE: Full-width theme-independent fieldset, wrapping coordinates, contained live overlay, and isolated SDC attributes; live Playwright plus all four modes/predicate states across three themes and three widths; original active bbox configuration restored exactly
+
+2026-10-23 | PROBLEM/SOLUTION: Fixed bbox/RPT summary removal and renamed exposed filter identifiers
+           | FILES: src/Hook/ViewsFiltersSummaryHooks.php, src/Plugin/views/filter/MetsisSolrBboxFilter.php, js/metsis-bbox-summary.js, metsis_drupal.libraries.yml, tests, README.md, docs/search-and-views.md, DISCUSSIONS_LOG.md
+           | NOTE: Summary lookup uses the exposed identifier; one validated spatial summary accepts zero coordinates; scoped removal clears hidden/map and visible coordinates without clearing other filters or the spatial predicate
+
+2026-10-20 | TASK: Fixed row component settings, license-text fallback in metadata/landing pages, and added multi-feature map hover with a feature popup
+           | FILES: src/{Service/ResultRowRenderer,Plugin/views/row/MetsisSearchRow,Service/MetadataDocumentNormalizer,Plugin/search_api/processor/GeoJsonTransformer}.php, config/schema/metsis_drupal.views.schema.yml, templates/metadata/metsis-metadata-document.html.twig, modules/dynamic_landing_pages/{src/Controller/DynamicLandingPagesController.php,templates/dynamic-landing-page.html.twig}, js/metsis/metsis-map-app/src/{components/{FeaturePopup,GeoJSONLayer,TooltipHover,MapApp}.jsx,utils/featureInfo.js,assets/pin-grey.svg,styles/MapApp.css}, tests, README.md, docs/{maps,metadata,search-and-views}.md, DISCUSSIONS_LOG.md
+           | NOTE: Views persists form_state row_options, so nested fieldsets are flattened on submit; landing cache key is now dataset:v3; globe detection uses EPSG:4326 input because projected extents are clamped
+
+2026-10-20 | PROBLEM/SOLUTION: Fixed cross-theme responsive search columns, result rows, form controls, and stale map tooltips
+           | FILES: css/metsis_{search,default_row}_layout.css, components/search_box/search_box.css, templates/views/views-view--metsis-search--results.html.twig, js/metsis/metsis-map-app/src/components/TooltipHover.jsx, tests/modules/metsis_map_test/metsis_map_test.module, tests/src/FunctionalJavascript/MetsisMapsTest.php, README.md, docs/{search-and-views,maps,development/README}.md, DISCUSSIONS_LOG.md
+           | NOTE: Container-aware wrapping retains configured sidebars; usable mobile abstracts/actions, wrapped license links, aligned search/date inputs, labelled results section, and hidden/resized tooltip bounds. Dataset geometry and map colors are unchanged
+
+2026-10-19 | TASK: Added normalized Data center sections shared by metadata details and dynamic landing pages
+           | FILES: src/Service/MetadataDocumentNormalizer.php, components/data_center, templates/metadata/metsis-metadata-document.html.twig, modules/dynamic_landing_pages, tests/src/Unit/{MetadataDocumentNormalizerTest,SdcComponentsTest}.php, README.md, docs/metadata.md, DISCUSSIONS_LOG.md
+           | NOTE: Sampled 32 combined names; long/combined/short precedence with duplicate-free shorter subtext, accessible HTTP(S) links, URL-only fallback, and versioned normalized landing cache
+
+2026-10-19 | PROBLEM/SOLUTION: Fixed CI PHP server working directory and aligned PHPUnit suite discovery
+           | FILES: .github/workflows/quality.yml, tests/src/FunctionalJavascript/MetsisMapsTest.php, docs/development/README.md, DISCUSSIONS_LOG.md
+           | NOTE: Reproduced missing block_page plugin with module-root server; web-root server and absolute router passed all 179 tests (1058 assertions) with SQLite. Removed tests/ argument that excluded 20 NBS tests; missing-map failures include page text
+
+2026-10-19 | PROBLEM/SOLUTION: Isolated Solr datasource field discovery in the map browser-test fixture
+           | FILES: tests/modules/metsis_map_test/src/{MapTestSolrFieldManager,MetsisMapTestServiceProvider}.php, tests/src/FunctionalJavascript/MetsisMapsTest.php, docs/development/README.md, DISCUSSIONS_LOG.md
+           | NOTE: Config-only field definitions avoid the mock backend's SolrBackendInterface mismatch; cold-cache bbox type regression and browser scenario passed (1 test, 19 assertions), with scoped PHPCS/PHPStan
+
+2026-10-19 | PROBLEM/SOLUTION: Corrected browser map-height assertions to measure the viewport rather than the wrapper containing projection controls
+           | FILES: tests/src/FunctionalJavascript/MetsisMapsTest.php, docs/development/README.md, DISCUSSIONS_LOG.md
+           | NOTE: Explicit 250px bbox fixture height and measured canvas/container failure diagnostics; scoped PHPCS/PHPStan and browser regression passed (1 test, 17 assertions); no production behavior changed
+
+2026-10-18 | TASK: Captured interactive Playwright MCP development workflow as a workspace skill
+           | FILES: .agents/skills/playwright-development/SKILL.md, docs/development/README.md, DISCUSSIONS_LOG.md
+           | NOTE: Documents page sharing/tool discovery, map dimensions and isolation, Views AJAX/HTMX, asset diagnosis, safe fixtures, and separate WebDriver prerequisites
+
 2026-10-11 | TASK: Reorganized module README and extracted detailed documentation
            | FILES: README.md, docs/{installation,search-and-views,maps,metadata,architecture}.md, docs/development/{README,vscode-history}.md, DISCUSSIONS_LOG.md
            | NOTE: Numbered README sections and TOC; linked installation and feature guides, corrected runtime to match info.yml, and moved DDEV-specific setup/history into development docs

@@ -45,6 +45,8 @@ For a local checkout, use the [DDEV development guide](docs/development/README.m
 
 After installation, configure **Configuration → METNO → METSIS Drupal**
 at `/admin/config/metno/metsis-drupal` and open `/metsis/search`.
+Fresh installations grant metadata export access to both anonymous and
+authenticated users; existing role permissions are not changed by updates.
 
 ## 4. Functionality and documentation
 
@@ -104,6 +106,8 @@ Otherwise profiling timers and response diagnostics are skipped. See
 See [development and CI](docs/development/README.md) for DDEV commands, builds,
 PHP/frontend checks, and browser-test prerequisites. Local VS Code/Copilot
 storage is documented separately in the [chat-history guide](docs/development/vscode-history.md).
+The [release checklist](docs/development/README.md#release-versions) covers
+module, submodule, and library version bumps.
 
 The [quality workflow](.github/workflows/quality.yml) runs ESLint, Prettier,
 PHPStan, PHPCS, and PHPUnit, with ChromeDriver infrastructure for browser tests.

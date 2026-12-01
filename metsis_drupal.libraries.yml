@@ -1,8 +1,8 @@
 metsis_map:
+  version: 4.0.0
   vite:
     enabled: true
     viteRoot: "/modules/custom/metsis_drupal/js/metsis"
-    version: 1.x
   js:
     js/metsis/metsis-map-app/src/index.jsx: { attributes: { type: module } }
   dependencies:
@@ -11,10 +11,10 @@ metsis_map:
     - core/once
 
 bbox_map_filter:
+  version: 4.0.0
   vite:
     enabled: true
     viteRoot: "/modules/custom/metsis_drupal/js/metsis"
-    version: 1.x
   js:
     js/metsis/bbox-map-filter/src/main.js: { attributes: { type: module } }
   dependencies:
@@ -24,18 +24,19 @@ bbox_map_filter:
     - metsis_drupal/bbox_map_filter_styles
 
 bbox_map_filter_styles:
-  version: 1.x
+  version: 4.0.0
   css:
     component:
       css/metsis_bbox_map_filter.css: {}
 
 metsis_date_range_styles:
+  version: 4.0.0
   css:
     component:
       css/metsis_date_range_filter.css: {}
 
 metsis_filter_autosubmit:
-  version: 1.x
+  version: 4.0.0
   js:
     js/metsis-filter-autosubmit.js: {}
   dependencies:
@@ -43,7 +44,7 @@ metsis_filter_autosubmit:
     - core/once
 
 metsis_icon_sync:
-  version: 1.x
+  version: 4.0.0
   js:
     js/metsis-icon-sync.js: {}
   dependencies:
@@ -51,6 +52,7 @@ metsis_icon_sync:
     - core/once
 
 metsis_bbox_summary:
+  version: 4.0.0
   js:
     js/metsis-bbox-summary.js: {}
   dependencies:
@@ -59,19 +61,19 @@ metsis_bbox_summary:
     - views_filters_summary/views_filters_summary
 
 metsis_search_layout:
-  version: 1.x
+  version: 4.0.0
   css:
     component:
       css/metsis_search_layout.css: {}
 
 metsis_search_exposed_form_block:
-  version: 1.x
+  version: 4.0.0
   css:
     component:
       css/metsis_search_exposed_form_block.css: {}
 
 metsis_default_row_layout:
-  version: 1.x
+  version: 4.0.0
   css:
     component:
       css/metsis_default_row_layout.css: {}
@@ -85,7 +87,7 @@ metsis_default_row_layout:
     - metsis_drupal/metsis_visualisations
 
 metsis_visualisations:
-  version: 1.x
+  version: 4.0.0
   css:
     component:
       css/metsis_visualisations.css: {}
@@ -97,7 +99,7 @@ metsis_visualisations:
     - core/once
 
 metsis_nbs_row_classes:
-  version: 1.x
+  version: 4.0.0
   css:
     component:
       css/metsis_nbs_row_classes.css: {}
@@ -105,7 +107,7 @@ metsis_nbs_row_classes:
     - metsis_drupal/metsis_default_row_layout
 
 metsis_search_ajax:
-  version: 1.x
+  version: 4.0.0
   js:
     js/metsis-search-behaviours.js: {}
   dependencies:
@@ -115,7 +117,7 @@ metsis_search_ajax:
     - core/drupalSettings
 
 metsis_bokeh_form:
-  version: 1.x
+  version: 4.0.0
   css:
     component:
       css/metsis_bokeh_form.css: {}
@@ -125,7 +127,7 @@ metsis_bokeh_form:
     - core/drupal
 
 metsis_vocab_popover:
-  version: 1.x
+  version: 4.0.0
   css:
     component:
       css/metsis_vocab_popover.css: {}
@@ -136,7 +138,7 @@ metsis_vocab_popover:
     - core/once
 
 metsis_metadata_document:
-  version: 1.x
+  version: 4.0.0
   css:
     component:
       css/metsis_metadata_document.css: {}
@@ -146,7 +148,7 @@ metsis_metadata_document:
     - metsis_drupal/metsis_vocab_popover
 
 metsis_metadata_dialog:
-  version: 1.x
+  version: 4.0.0
   css:
     component:
       css/metsis_metadata_dialog.css: {}
@@ -156,6 +158,7 @@ metsis_metadata_dialog:
     - core/drupal
     - core/once
 metsis_view_targets:
+  version: 4.0.0
   js:
     js/metsis-view-targets.js: {}
   dependencies:

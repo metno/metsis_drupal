@@ -65,6 +65,25 @@ The Vite development server uses `npm --prefix js/metsis run dev` inside the
 container; expose it through the local DDEV configuration.
 Drupal libraries consume the deployment assets/manifest under `js/metsis/dist`.
 
+### Release versions
+
+The main module, both submodules, and their custom libraries are versioned
+in lockstep. Before each release:
+
+1. Update `version` in the three module `.info.yml` files and all custom
+   library entries in their `.libraries.yml` files. Do not change dependency,
+   protocol, internal cache, or test fixture versions.
+2. Verify the Vite production build and its manifest are included in the
+   release package, run the quality checks, and rebuild Drupal caches after
+   deployment. Do not overwrite unrelated working-tree changes when building.
+3. Review the release contents and create the matching Git tag as part of the
+   release process. Git hooks are not required.
+
+Explicit library versions participate in unaggregated JavaScript cache
+invalidation: bump the affected library version whenever its assets change,
+including between releases. Drupal's `VERSION` keyword means the Drupal core
+version, not the METSIS module version.
+
 The result map uses Preact 11. Numeric inline CSS lengths must include units,
 and `useEffect` cleanup on unmount is deferred; use `useLayoutEffect` when
 synchronous cleanup is required. See the

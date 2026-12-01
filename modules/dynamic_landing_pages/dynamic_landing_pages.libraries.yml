@@ -1,5 +1,5 @@
 dynamic_landing_page:
-  version: 1.x
+  version: 4.0.0
   css:
     component:
       css/dynamic_landing_pages.css: {}

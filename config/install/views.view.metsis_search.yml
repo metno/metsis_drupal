@@ -269,7 +269,7 @@ display:
           plugin_id: search_api
           order: ASC
           expose:
-            label: 'Temporal extent_start date'
+            label: 'Start date'
             field_identifier: temporal_extent_start_date
           exposed: true
       arguments: {  }
@@ -503,7 +503,13 @@ display:
             show_numbers: false
             show_only_one_result: false
             depends_on_exposed_filter: ''
-            processor_configs: {  }
+            processor_configs:
+              replace:
+                processor_id: replace
+                weights:
+                  post_query: 50
+                settings:
+                  replacements: "CC |CC - CryoClim\r\nNMAP |NMAP - Norwegian Satellite Earth Observation Database for Marine and Polar Research\r\nADC |ADC - Arctic Data Centre\r\nGCW |GCW - Global Cryosphere Watch\r\nNMDC |NMDC - Norwegian Marine Data Centre\r\nSIOS |SIOS - Svalbard Integrated Arctic Earth Observing System\r\nNSDN |NSDN - Norwegian Scientific Data Network\r\nDAM |DAM - DAMOCLES\r\nNBS |NBS - Nasjonalt Bakkesegment for Satellittdata\r\nAPPL |APPL - APPLICATE\r\nYOPP |YOPP - Year Of Polar Prediction\r\nMETNCS |METNCS - MET Norway Core Services\r\nSESS2018 |SESS2018 - State of Environmental Science in Svalbard 2018\r\nSESS2019 |SESS2019 - State of Environmental Science in Svalbard 2019\r\nSESS2020 |SESS2020 - State of Environmental Science in Svalbard 2020\r\nSESS2022 |SESS2022 - State of Environmental Science in Svalbard 2022\r\nSESS2023 |SESS2023 - State of Environmental Science in Svalbard 2023\r\nSESS2024 |SESS2024 - State of Environmental Science in Svalbard 2024\r\nSIOSCD |SIOSCD - SIOS Core Data\r\nSIOSAP |SIOSAP - SIOS Access Programme\r\nSIOSIN |SIOSIN - SIOS InfraNor\r\nCVL |CVL - Cryosphere Virtual Lab\r\nAeN |AeN - Arven etter Nansen\r\nTONE |TONE - Troll Observing Network\r\nNySMAC |NySMAC - Ny-Ålesund Research Station\r\nKSS |KSS - KlimaServiceSenter\r\nGEONOR |GEONOR - Geonorge"
         facets_data_center_name:
           id: facets_data_center_name
           table: search_api_index_metsis
@@ -546,7 +552,7 @@ display:
           label_display: visible
           facet:
             query_operator: or
-            hard_limit: 0
+            hard_limit: 30
             min_count: 1
             missing: false
             missing_label: others
@@ -596,7 +602,7 @@ display:
           label_display: visible
           facet:
             query_operator: or
-            hard_limit: 0
+            hard_limit: 30
             min_count: 1
             missing: false
             missing_label: others
@@ -681,6 +687,7 @@ display:
           show_all_wms: true
       footer: {  }
       display_extenders: {  }
+      metsis_sidebar_width: 24rem
     cache_metadata:
       max-age: -1
       contexts:

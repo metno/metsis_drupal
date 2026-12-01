@@ -80,12 +80,6 @@ final class SdcComponentsTest extends UnitTestCase {
       new TwigValidator($twig, $rules, $component_manager),
       new DefinitionValidator($core_validator),
     );
-    $required_without_safe_defaults = [
-      'metsis_drupal:dataset_citation' => ['citations:'],
-      'metsis_drupal:doi' => ['doi_url:'],
-      'metsis_drupal:metadata_person_link' => ['link_url:', 'icon_id:'],
-      'metsis_drupal:temporal_extent' => ['start_date:'],
-    ];
     foreach ($definitions as $id => $definition) {
       $validator->resetMessages();
       $validator->validateComponent($id, new Component(['app_root' => self::root()], $id, $definition));
@@ -95,7 +89,7 @@ final class SdcComponentsTest extends UnitTestCase {
         $this->assertSame('Required prop without a default value breaks the rendering until the prop is filled.', (string) $message->message(), $id);
         $sources[] = trim($message->getSourceCode());
       }
-      $this->assertSame($required_without_safe_defaults[$id] ?? [], $sources, $id);
+      $this->assertSame([], $sources, $id);
     }
   }
 
@@ -239,6 +233,16 @@ final class SdcComponentsTest extends UnitTestCase {
     $component = new Component(['app_root' => self::root()], $definition['id'], $definition);
     $this->expectException(InvalidComponentException::class);
     $validator->validateProps(['citations' => $citations], $component);
+  }
+
+  /**
+   * Tests the citation default renders a valid display-builder preview.
+   */
+  public function testCitationDefaultPreview(): void {
+    $citations = $this->definition('dataset_citation')['props']['properties']['citations']['default'];
+    $html = $this->renderComponent('dataset_citation', ['citations' => $citations]);
+    $this->assertStringContainsString('<dd>Example dataset</dd>', $html);
+    $this->assertStringContainsString('Example dataset.</p>', $html);
   }
 
   /**

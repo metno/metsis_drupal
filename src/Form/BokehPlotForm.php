@@ -55,9 +55,7 @@ class BokehPlotForm extends FormBase {
     // Get the user inputs/form state values.
     $opendap_url = $form_state->getValue('opendap_url', '');
     $lookup_mode = $form_state->getValue('lookup_mode', 'solr');
-    $req = json_encode($form_state->getValues());
 
-    $this->getLogger('bokeh')->debug("buildForm @req", ['@req' => $req]);
     // Attach custom css for this form.
     $form['#attached']['library'][] = 'metsis_drupal/metsis_bokeh_form';
 
@@ -233,7 +231,6 @@ class BokehPlotForm extends FormBase {
 
     // Handle the HTMX request to validate the URL and fetch the plot markup.
     if ($this->isHtmxRequest() && UrlHelper::isValid($opendap_url, TRUE)) {
-      $this->getLogger('bokeh')->debug("Lookup feature_type! {$lookup_mode}");
       $feature_type = $this->metsisHelper->lookupFeatureType(NULL, $opendap_url, $lookup_mode);
       // If we are here, we have input so also show the X button.
       $form['input_container']['clear-input']['#attributes']['class'][] = 'visible';

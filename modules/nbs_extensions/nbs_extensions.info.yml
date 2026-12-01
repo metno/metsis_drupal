@@ -1,5 +1,6 @@
 name: "NBS Extensions"
 type: module
+version: 4.0.0
 description: "NBS-specific extensions for METSIS"
 package: METNO
 core_version_requirement: ^11.4 || ^12
