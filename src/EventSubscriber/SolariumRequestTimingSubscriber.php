@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\metsis_drupal\EventSubscriber;
 
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
+use Drupal\metsis_drupal\Utility\MetsisProfiling;
 use Solarium\Core\Client\Adapter\AdapterHelper;
 use Solarium\Core\Event\Events as SolariumEvents;
 use Solarium\Core\Event\PostExecuteRequest;
@@ -52,6 +53,10 @@ final class SolariumRequestTimingSubscriber implements EventSubscriberInterface 
    * Start a wall-clock timer right before Solarium dispatches the request.
    */
   public function preExecuteRequest(PreExecuteRequest $event): void {
+    if (!MetsisProfiling::isEnabled()) {
+      return;
+    }
+
     $request = $event->getRequest();
     if ($request->getHandler() !== 'select') {
       return;
@@ -64,6 +69,10 @@ final class SolariumRequestTimingSubscriber implements EventSubscriberInterface 
    * Log Solarium wall time and response metadata after request completion.
    */
   public function postExecuteRequest(PostExecuteRequest $event): void {
+    if (!MetsisProfiling::isEnabled()) {
+      return;
+    }
+
     $request = $event->getRequest();
     if ($request->getHandler() !== 'select') {
       return;

@@ -15,8 +15,10 @@ props:
       type: string
       title: Start date
       description: ISO 8601 start date string of the temporal extent.
+      default: "2026-01-01"
       examples:
         - "2021-05-05T11:20:00Z"
+        - ""
     end_date:
       type: string
       title: End date

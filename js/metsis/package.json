@@ -9,7 +9,7 @@
   "dependencies": {
     "ol": "^10.9.0",
     "ol-ext": "^4.0.38",
-    "preact": "^10.29.8",
+    "preact": "^11.2.0",
     "proj4": "^2.20.8"
   },
   "eslintConfig": {

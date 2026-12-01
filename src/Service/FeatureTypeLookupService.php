@@ -77,16 +77,22 @@ class FeatureTypeLookupService {
         'query' => ['url' => $url],
       ]);
       $feature_type = $response->getBody()->getContents();
-      $this->getLogger()->debug("Got feature type: @type", ['@type' => $feature_type]);
+      if (Settings::get('environment') === 'development') {
+        $this->getLogger()->debug("Got feature type: @type", ['@type' => $feature_type]);
+      }
       return json_decode($feature_type, TRUE)['feature_type'];
     }
     catch (ClientException $e) {
       // Handle 4xx errors.
       if ($e->getResponse()->getStatusCode() === 423) {
-        $this->getLogger()->warning('Invalid OPeNDAP featureTypeLookup url: @url', ['@url' => $url]);
+         if (Settings::get('environment') === 'development') {
+          $this->getLogger()->warning('Invalid OPeNDAP featureTypeLookup url: @url', ['@url' => $url]);
+         }
       }
       else {
-        $this->getLogger()->error('FeatureTypeLookupService: @message', ['@message' => $e->getMessage()]);
+        if (Settings::get('environment') === 'development') {
+          $this->getLogger()->error('FeatureTypeLookupService: @message', ['@message' => $e->getMessage()]);
+        }
       }
       return NULL;
     }

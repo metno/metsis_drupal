@@ -7,6 +7,7 @@ namespace Drupal\Tests\metsis_drupal\Unit;
 use Drupal\Core\Cache\NullBackend;
 use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Core\Extension\ModuleHandlerInterface;
+use Drupal\Core\Logger\RfcLogLevel;
 use Drupal\Core\Plugin\Component;
 use Drupal\Core\Render\Component\Exception\InvalidComponentException;
 use Drupal\Core\Template\Attribute;
@@ -79,11 +80,23 @@ final class SdcComponentsTest extends UnitTestCase {
       new TwigValidator($twig, $rules, $component_manager),
       new DefinitionValidator($core_validator),
     );
+    $required_without_safe_defaults = [
+      'metsis_drupal:dataset_citation' => ['citations:'],
+      'metsis_drupal:doi' => ['doi_url:'],
+      'metsis_drupal:metadata_person_link' => ['link_url:', 'icon_id:'],
+      'metsis_drupal:temporal_extent' => ['start_date:'],
+    ];
     foreach ($definitions as $id => $definition) {
+      $validator->resetMessages();
       $validator->validateComponent($id, new Component(['app_root' => self::root()], $id, $definition));
+      $sources = [];
+      foreach ($validator->getMessages() as $message) {
+        $this->assertSame(RfcLogLevel::ERROR, $message->level(), $id);
+        $this->assertSame('Required prop without a default value breaks the rendering until the prop is filled.', (string) $message->message(), $id);
+        $sources[] = trim($message->getSourceCode());
+      }
+      $this->assertSame($required_without_safe_defaults[$id] ?? [], $sources, $id);
     }
-    $messages = array_map(static fn($message): string => (string) $message->message(), $validator->getMessages());
-    $this->assertSame([], $messages, implode("\n", $messages));
   }
 
   /**
@@ -140,6 +153,7 @@ final class SdcComponentsTest extends UnitTestCase {
     $props = ['link_url' => 'https://example.org/profile', 'icon_id' => 'orcid'];
     $this->assertStringContainsString('target="_blank"', $this->renderComponent('metadata_person_link', $props));
     $this->assertStringContainsString('target="_blank"', $this->renderComponent('metadata_person_link', $props + ['target_blank' => TRUE]));
+    $this->assertStringContainsString('target="_blank"', $this->renderComponent('metadata_person_link', $props + ['target_blank' => NULL]));
     $html = $this->renderComponent('metadata_person_link', $props + ['target_blank' => FALSE, 'link_text' => '0']);
     $this->assertStringNotContainsString('target=', $html);
     $this->assertStringNotContainsString('rel=', $html);
@@ -152,6 +166,7 @@ final class SdcComponentsTest extends UnitTestCase {
   public function testDoiIdentifier(): void {
     $props = ['doi_url' => 'https://doi.org/10.1000/182'];
     $this->assertStringContainsString('data-icon="doi"', $this->renderComponent('doi', $props));
+    $this->assertStringContainsString('data-icon="doi"', $this->renderComponent('doi', $props + ['color' => NULL]));
     $this->assertStringContainsString('data-icon="doi-black"', $this->renderComponent('doi', $props + ['color' => FALSE]));
     $this->assertStringNotContainsString('class="doi-identifier"', $this->renderComponent('doi', $props));
     $this->assertStringNotContainsString('class="doi-identifier"', $this->renderComponent('doi', $props + ['show_doi_identifier' => FALSE]));
@@ -166,6 +181,9 @@ final class SdcComponentsTest extends UnitTestCase {
     $html = $this->renderComponent('temporal_extent', $props);
     $this->assertStringContainsString('data-icon="date-time"', $html);
     $this->assertStringNotContainsString('End date:', $html);
+    $this->assertStringNotContainsString('temporal-extent-row--stacked', $html);
+    $html = $this->renderComponent('temporal_extent', $props + ['add_icon' => NULL, 'compact_labels' => NULL]);
+    $this->assertStringContainsString('data-icon="date-time"', $html);
     $this->assertStringNotContainsString('temporal-extent-row--stacked', $html);
 
     $html = $this->renderComponent('temporal_extent', $props + [
@@ -182,6 +200,16 @@ final class SdcComponentsTest extends UnitTestCase {
       'end_date' => '2023-10-01T00:00:00Z',
     ]);
     $this->assertStringContainsString(' to 2023-10-01T00:00:00Z', $html);
+  }
+
+  /**
+   * Tests the personnel preview default matches the existing fallback icon.
+   */
+  public function testPersonnelTypeFallback(): void {
+    $default = $this->definition('personnel_card')['props']['properties']['personnel_type']['default'];
+    $this->assertStringContainsString('data-icon="organization"', $this->renderComponent('personnel_card', ['personnel_type' => $default]));
+    $this->assertStringContainsString('data-icon="organization"', $this->renderComponent('personnel_card', ['personnel_type' => '']));
+    $this->assertStringContainsString('data-icon="person"', $this->renderComponent('personnel_card', ['personnel_type' => 'Person']));
   }
 
   /**

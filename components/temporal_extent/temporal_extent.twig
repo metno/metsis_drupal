@@ -1,10 +1,10 @@
-{% set show_icon = add_icon is not null ? add_icon : true %}
-{% set is_compact = compact_labels is not null ? compact_labels : true %}
+{% set show_icon = add_icon is defined and add_icon is not null ? add_icon : true %}
+{% set is_compact = compact_labels is defined and compact_labels is not null ? compact_labels : true %}
 {% set row_class = is_compact ? 'temporal-extent-row' : 'temporal-extent-row temporal-extent-row--stacked' %}
 
 {% if short_notation %}
   <span {{ attributes.addClass('temporal-extent-short') }}>
-    {{- start_date -}}
+    {{- start_date |default -}}
     {%- if end_date %} {{ 'to'|t }} {{ end_date }}{% endif -%}
   </span>
 {% else %}

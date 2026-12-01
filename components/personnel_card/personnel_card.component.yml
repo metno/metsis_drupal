@@ -12,6 +12,7 @@ props:
       type: string
       title: Personnel type
       description: Personnel type value used for selecting the icon.
+      default: Organisation
       examples:
         - Person
         - Organisation

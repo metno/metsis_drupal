@@ -282,7 +282,7 @@ field_settings:
     label: 'Keywords keyword'
     datasource_id: solr_document
     property_path: keywords_keyword
-    type: text
+    type: string
   keywords_none:
     label: 'Keywords none'
     datasource_id: solr_document

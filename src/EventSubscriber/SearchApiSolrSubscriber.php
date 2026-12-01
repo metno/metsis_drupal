@@ -18,6 +18,7 @@ use Drupal\search_api_solr\Event\PostFieldMappingEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Drupal\metsis_drupal\Service\ConfigProvider;
 use Drupal\metsis_drupal\Utility\MetsisHelper;
+use Drupal\metsis_drupal\Utility\MetsisProfiling;
 use Drupal\metsis_drupal\Utility\MetsisViewContext;
 use Psr\Log\LoggerInterface;
 
@@ -153,8 +154,10 @@ class SearchApiSolrSubscriber implements EventSubscriberInterface {
     // Actions that should be taken on select queries.
     if ($event->getSolariumQuery() instanceof Query) {
 
-      $query_hash = spl_object_hash($event->getSearchApiQuery());
-      $this->queryTimers[$query_hash] = hrtime(TRUE);
+      if (MetsisProfiling::isEnabled()) {
+        $query_hash = spl_object_hash($event->getSearchApiQuery());
+        $this->queryTimers[$query_hash] = hrtime(TRUE);
+      }
 
       /** @var \Solarium\QueryType\Select\Query\Query $solarium_query */
       $solarium_query = $event->getSolariumQuery();
@@ -494,6 +497,10 @@ class SearchApiSolrSubscriber implements EventSubscriberInterface {
    * Handle the post extract results Event.
    */
   public function postExtractResults(PostExtractResultsEvent $event) {
+    if (!MetsisProfiling::isEnabled()) {
+      return;
+    }
+
     $query_hash = spl_object_hash($event->getSearchApiQuery());
     $pipeline_ms = 0.0;
     if (isset($this->queryTimers[$query_hash])) {

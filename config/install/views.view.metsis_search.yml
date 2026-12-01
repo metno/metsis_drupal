@@ -78,6 +78,8 @@ display:
               secondary_label: 'Advanced options'
               secondary_open: false
               reset_button_always_show: false
+              preserve_url_params: false
+              preserve_url_params_list: ''
             sort:
               plugin_id: bef
               advanced:
@@ -89,6 +91,7 @@ display:
                 no_reset: false
                 collapsible: false
                 collapsible_label: 'Sort options'
+                hide_label: false
                 is_secondary: false
             pager:
               plugin_id: default
@@ -109,7 +112,7 @@ display:
                   no_reset: false
                   hide_label: false
                   field_classes: ''
-              bbox:
+              geospatial_bounds3d:
                 plugin_id: default
                 advanced:
                   rewrite:
@@ -146,19 +149,6 @@ display:
                   hide_label: false
                   field_classes: ''
               facets_collection:
-                plugin_id: default
-                advanced:
-                  rewrite:
-                    filter_rewrite_values: ''
-                    filter_rewrite_values_key: false
-                  collapsible: false
-                  collapsible_disable_automatic_open: false
-                  open_by_default: false
-                  is_secondary: false
-                  no_reset: false
-                  hide_label: false
-                  field_classes: ''
-              facets_activity_type:
                 plugin_id: bef
                 advanced:
                   rewrite:
@@ -174,14 +164,14 @@ display:
                 select_all_none: false
                 select_all_none_nested: false
                 display_inline: false
-                soft_limit: 0
+                soft_limit: 5
                 soft_limit_label_less: 'Show less'
                 soft_limit_label_more: 'Show more'
                 soft_limit_include_children: false
                 scrollable: false
                 scrollable_height: 300
-              facets_keywords_cfstdn:
-                plugin_id: bef_tagify_select
+              facets_data_center_name:
+                plugin_id: bef
                 advanced:
                   rewrite:
                     filter_rewrite_values: ''
@@ -193,11 +183,17 @@ display:
                   no_reset: false
                   hide_label: false
                   field_classes: ''
-                  match_operator: CONTAINS
-                  max_items: '10'
-                  placeholder: ''
-              facets_observation_facility:
-                plugin_id: bef_tagify_select
+                select_all_none: false
+                select_all_none_nested: false
+                display_inline: false
+                soft_limit: 10
+                soft_limit_label_less: 'Show less'
+                soft_limit_label_more: 'Show more'
+                soft_limit_include_children: false
+                scrollable: false
+                scrollable_height: 300
+              facets_project_name_facet:
+                plugin_id: bef
                 advanced:
                   rewrite:
                     filter_rewrite_values: ''
@@ -209,9 +205,28 @@ display:
                   no_reset: false
                   hide_label: false
                   field_classes: ''
-                  match_operator: CONTAINS
-                  max_items: '10'
-                  placeholder: 'Enter station name or wigos id'
+                select_all_none: false
+                select_all_none_nested: false
+                display_inline: false
+                soft_limit: 10
+                soft_limit_label_less: 'Show less'
+                soft_limit_label_more: 'Show more'
+                soft_limit_include_children: false
+                scrollable: false
+                scrollable_height: 300
+              facets_keywords_keyword:
+                plugin_id: default
+                advanced:
+                  rewrite:
+                    filter_rewrite_values: ''
+                    filter_rewrite_values_key: false
+                  collapsible: false
+                  collapsible_disable_automatic_open: false
+                  open_by_default: false
+                  is_secondary: false
+                  no_reset: false
+                  hide_label: false
+                  field_classes: ''
       access:
         type: none
         options: {  }
@@ -462,7 +477,7 @@ display:
             identifier: collection
             required: false
             remember: false
-            multiple: false
+            multiple: true
             remember_roles:
               authenticated: authenticated
           is_grouped: false
@@ -480,17 +495,19 @@ display:
           hierarchy: false
           label_display: visible
           facet:
-            query_operator: and
-            hard_limit: 40
+            query_operator: or
+            hard_limit: 0
             min_count: 1
             missing: false
             missing_label: others
             show_numbers: false
+            show_only_one_result: false
+            depends_on_exposed_filter: ''
             processor_configs: {  }
-        facets_activity_type:
-          id: facets_activity_type
+        facets_data_center_name:
+          id: facets_data_center_name
           table: search_api_index_metsis
-          field: facets_activity_type
+          field: facets_data_center_name
           relationship: none
           group_type: group
           admin_label: ''
@@ -501,61 +518,13 @@ display:
           exposed: true
           expose:
             operator_id: ''
-            label: 'Activity type'
+            label: 'Data center'
             description: ''
             use_operator: false
             operator: ''
             operator_limit_selection: false
             operator_list: {  }
-            identifier: activity_type
-            required: false
-            remember: false
-            multiple: true
-            remember_roles:
-              authenticated: authenticated
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
-          hierarchy: false
-          label_display: visible
-          facet:
-            query_operator: and
-            hard_limit: 12
-            min_count: 1
-            missing: false
-            missing_label: others
-            show_numbers: true
-            processor_configs: {  }
-        facets_keywords_cfstdn:
-          id: facets_keywords_cfstdn
-          table: search_api_index_metsis
-          field: facets_keywords_cfstdn
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: facets_filter
-          operator: '='
-          value: ''
-          group: 1
-          exposed: true
-          expose:
-            operator_id: ''
-            label: 'Climate and Forecast Standard Names '
-            description: 'https://vocab.nerc.ac.uk/standard_name'
-            use_operator: false
-            operator: ''
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: keywords_cfstdn
+            identifier: data_center
             required: false
             remember: false
             multiple: true
@@ -577,29 +546,18 @@ display:
           label_display: visible
           facet:
             query_operator: or
-            hard_limit: 20
+            hard_limit: 0
             min_count: 1
             missing: false
             missing_label: others
-            show_numbers: true
-            processor_configs:
-              count_limit:
-                processor_id: count_limit
-                weights:
-                  build: 50
-                settings:
-                  minimum_items: 1
-                  maximum_items: null
-              count_widget_order:
-                processor_id: count_widget_order
-                weights:
-                  sort: 30
-                settings:
-                  sort: DESC
-        facets_observation_facility:
-          id: facets_observation_facility
+            show_numbers: false
+            show_only_one_result: false
+            depends_on_exposed_filter: ''
+            processor_configs: {  }
+        facets_project_name_facet:
+          id: facets_project_name_facet
           table: search_api_index_metsis
-          field: facets_observation_facility
+          field: facets_project_name_facet
           relationship: none
           group_type: group
           admin_label: ''
@@ -610,13 +568,13 @@ display:
           exposed: true
           expose:
             operator_id: ''
-            label: 'Observation facility'
+            label: Project
             description: ''
             use_operator: false
             operator: ''
             operator_limit_selection: false
             operator_list: {  }
-            identifier: observation_facility
+            identifier: project
             required: false
             remember: false
             multiple: true
@@ -638,11 +596,13 @@ display:
           label_display: visible
           facet:
             query_operator: or
-            hard_limit: 20
+            hard_limit: 0
             min_count: 1
             missing: false
             missing_label: others
-            show_numbers: true
+            show_numbers: false
+            show_only_one_result: false
+            depends_on_exposed_filter: ''
             processor_configs: {  }
       filter_groups:
         operator: AND
@@ -743,6 +703,7 @@ display:
         ajax_history:
           enable_history: false
           exclude_args: ''
+        metsis_layout: {  }
       path: metsis/search
     cache_metadata:
       max-age: -1

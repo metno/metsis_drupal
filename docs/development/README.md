@@ -30,6 +30,26 @@ recreating the container.** Follow the [history storage guide](vscode-history.md
 before any such operation. Local DDEV customizations are not all tracked and
 are not reproduced by installing the upstream add-ons alone.
 
+### Search profiling
+
+The `metsis_row_profiler` debug channel records Views lifecycle, Search API Solr
+pipeline, and raw Solarium select-request timings only when either:
+
+- The process environment variable `IS_DDEV_PROJECT` parses as boolean true:
+  `true`, `1`, `on`, or `yes` (case-insensitive).
+- Drupal's settings contain `$settings['environment'] = 'development';`.
+
+The conditions use OR: a development setting enables profiling even without
+DDEV. Unset, empty, false (`false`, `0`, `off`, `no`), and invalid DDEV values
+do not enable profiling on their own. The Drupal environment name must match
+`development` exactly.
+
+Otherwise no profiling timers are recorded, response bodies are not decoded
+for diagnostics, and no profiling messages are emitted. Functional query
+alterations, Solr debug-query suppression, and ordinary warnings/errors remain
+unchanged. The runtime guard is not cached and needs no module configuration
+or database update. Do not set either opt-in on production sites.
+
 ## 2. Frontend development
 
 Install root lint/format dependencies and map application dependencies:
@@ -44,6 +64,13 @@ Use `npm install` instead of `npm ci` where a lockfile is not present.
 The Vite development server uses `npm --prefix js/metsis run dev` inside the
 container; expose it through the local DDEV configuration.
 Drupal libraries consume the deployment assets/manifest under `js/metsis/dist`.
+
+The result map uses Preact 11. Numeric inline CSS lengths must include units,
+and `useEffect` cleanup on unmount is deferred; use `useLayoutEffect` when
+synchronous cleanup is required. See the
+[Preact 11 upgrade guide](https://preactjs.com/guide/v11/upgrade-guide/) for
+browser support and other compatibility changes. The bbox app uses plain
+JavaScript and OpenLayers.
 
 ## 3. Quality checks
 
@@ -69,6 +96,12 @@ vendor/bin/drush sdc-devel:validate metsis_drupal
 SDC Devel is optional: its PHPUnit checks are skipped when unavailable,
 while core schema and rendering checks still run. Vocabulary tests require
 `vendor/metno/mmd` resources.
+
+SDC Devel reports five required-prop errors for temporal start dates, DOI URLs,
+person-link URLs and icon IDs, and citation lists. These values have no safe
+non-empty defaults: callers must provide them, and display-builder previews
+may fail until they do. The component test checks these known findings
+separately so new validator findings still fail the test.
 
 ## 4. Browser tests and CI
 

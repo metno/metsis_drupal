@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\metsis_drupal\Utility\MetsisProfiling;
 use Drupal\views\ViewExecutable;
 use Drupal\views\Plugin\views\cache\CachePluginBase;
 
@@ -43,7 +44,7 @@ function metsis_drupal_help($route_name, RouteMatchInterface $route_match): stri
  * Implements hook_views_pre_build().
  */
 function metsis_drupal_views_pre_build(ViewExecutable $view) {
-  if ($view->id() !== 'metsis_search') {
+  if ($view->id() !== 'metsis_search' || !MetsisProfiling::isEnabled()) {
     return;
   }
   // -- PROFILING: record wall-clock start for the full Views lifecycle.
@@ -54,7 +55,7 @@ function metsis_drupal_views_pre_build(ViewExecutable $view) {
  * Implements hook_views_pre_execute().
  */
 function metsis_drupal_views_pre_execute(ViewExecutable $view): void {
-  if ($view->id() !== 'metsis_search') {
+  if ($view->id() !== 'metsis_search' || !MetsisProfiling::isEnabled()) {
     return;
   }
   $GLOBALS['_metsis_views_t_pre_execute'] = hrtime(TRUE);
@@ -64,7 +65,7 @@ function metsis_drupal_views_pre_execute(ViewExecutable $view): void {
  * Implements hook_views_post_execute().
  */
 function metsis_drupal_views_post_execute(ViewExecutable $view): void {
-  if ($view->id() !== 'metsis_search') {
+  if ($view->id() !== 'metsis_search' || !MetsisProfiling::isEnabled()) {
     return;
   }
   $t_pre_build                             = $GLOBALS['_metsis_views_t_pre_build'] ?? hrtime(TRUE);
@@ -85,7 +86,7 @@ function metsis_drupal_views_post_execute(ViewExecutable $view): void {
  * Implements hook_views_pre_render().
  */
 function metsis_drupal_views_pre_render(ViewExecutable $view): void {
-  if ($view->id() !== 'metsis_search') {
+  if ($view->id() !== 'metsis_search' || !MetsisProfiling::isEnabled()) {
     return;
   }
   $GLOBALS['_metsis_views_t_pre_render'] = hrtime(TRUE);
@@ -100,7 +101,7 @@ function metsis_drupal_views_pre_render(ViewExecutable $view): void {
  * Implements hook_views_post_render().
  */
 function metsis_drupal_views_post_render(ViewExecutable $view, array &$output, CachePluginBase $cache): void {
-  if ($view->id() === 'metsis_search') {
+  if ($view->id() === 'metsis_search' && MetsisProfiling::isEnabled()) {
     $t_pre_render = $GLOBALS['_metsis_views_t_pre_render'] ?? hrtime(TRUE);
     $t_pre_build  = $GLOBALS['_metsis_views_t_pre_build'] ?? hrtime(TRUE);
     \Drupal::logger('metsis_row_profiler')->debug(

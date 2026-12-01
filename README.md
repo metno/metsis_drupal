@@ -30,7 +30,7 @@ labels, metadata export, and dataset visualisation.
 - **Drupal:** `^11.4 || ^12`; primary development/CI runtime is PHP **8.4**.
 - **Search:** Views, Search API, Solr, Facets, Better Exposed Filters, and autocomplete.
 - **UI:** Drupal render arrays, Twig/SDC, core HTMX, and Leaflet previews.
-- **Interactive maps:** Vite applications using Preact and OpenLayers.
+- **Interactive maps:** Vite applications using Preact 11 and OpenLayers.
 - **Data:** search results are external Solr documents, not loaded node entities.
 
 The module source lives at the repository root; `web/` is the disposable local
@@ -95,6 +95,11 @@ on hover and open a [feature popup](docs/maps.md) with dataset details on click.
 Single-product WMS visualisations retain zoom and position when changing layers.
 
 ## 5. Development and testing
+
+Search timing and `metsis_row_profiler` diagnostics run only when
+`IS_DDEV_PROJECT` is boolean true or `$settings['environment'] = 'development';`.
+Otherwise profiling timers and response diagnostics are skipped. See
+[profiling enablement](docs/development/README.md#search-profiling).
 
 See [development and CI](docs/development/README.md) for DDEV commands, builds,
 PHP/frontend checks, and browser-test prerequisites. Local VS Code/Copilot
