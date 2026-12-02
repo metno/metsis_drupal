@@ -390,14 +390,14 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: temporal_extent_period_dr_op
+            operator_id: temporal_extent_op
             label: 'Temporal filter'
             description: 'Filter on date range interval'
             use_operator: true
             operator: temporal_extent_period_dr_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: temporal_extent_period_dr
+            identifier: temporal_extent
             required: false
             remember: false
             multiple: false

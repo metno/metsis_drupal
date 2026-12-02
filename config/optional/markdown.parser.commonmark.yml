@@ -3,7 +3,7 @@ dependencies:
     - markdown
 id: commonmark
 enabled: true
-weight: 0
+weight: 1
 render_strategy:
   type: filter_output
   custom_allowed_html: ''
