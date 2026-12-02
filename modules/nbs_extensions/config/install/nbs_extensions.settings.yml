@@ -1,8 +1,8 @@
 netcdf_ondemand_service_endpoint: ""
 netcdf_ondemand_products:
   - GRD
-***REMOVED***I-L1C
-***REMOVED***I-L2A
+  - MSI-L1C
+  - MSI-L2A
   - S2MSI1C
   - S2MSI2A
   - SAR-EW-L1-GRDH
