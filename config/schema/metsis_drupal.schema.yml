@@ -4,7 +4,7 @@ metsis_drupal.settings:
   constraints:
     FullyValidatable: ~
   mapping:
-    ***REMOVED***
+    selected_collections:
       type: sequence
       label: 'Selected collections'
       description: 'A mapping of collection keys to their labels.'
@@ -46,14 +46,14 @@ metsis_drupal.settings:
         Range:
           min: -180.0
           max: 180.0
-    ***REMOVED***
+    preferred_wms_layers:
       type: sequence
       label: 'Preferred WMS layers'
       description: 'Ordered list of preferred WMS layer names used for automatic initial rendering.'
       sequence:
         type: string
         label: 'WMS layer name'
-    ***REMOVED***
+    blacklisted_wms_layers:
       type: sequence
       label: 'Blacklisted WMS layers'
       description: 'WMS layer names that must be excluded from rendering.'
@@ -72,7 +72,7 @@ metsis_drupal.settings:
       description: 'The URL endpoint for the featureType lookup service.'
       constraints:
         NotBlank: ~
-    ***REMOVED***
+    enabled_export_types:
       type: sequence
       label: 'Enabled metadata export types'
       description: 'Export types available in the metadata export form.'
