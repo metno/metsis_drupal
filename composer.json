@@ -62,7 +62,11 @@
         "firephp/firephp-core": "^0.5.3",
         "symfony/var-dumper": "^4 || ^5 || ^6 || ^7",
         "drupal/kint": "^2.3",
-        "drupal/core-dev": "^10.5 || ^11 || ^11.3",
+        "drupal/core-dev": "^11.4",
+        "drupal/core": "^11.4",
+        "drupal/core-recommended": "^11.4",
+        "drupal/core-composer-scaffold": "^11.4",
+        "drupal/core-project-message": "^11.4",
         "drupal/pathauto": "^1.13",
         "phpunit/php-code-coverage": "^9.2 || ^10.0 || ^11.0 || ^12.0",
         "drupal/gin": "^5.0",
@@ -83,6 +87,9 @@
         "brianium/paratest": "^7",
         "phpdocumentor/shim": "^3",
         "drupal/sdc_devel": "^1.0"
+    },
+    "conflict": {
+    	"drupal/core": "11.5"
     },
     "config": {
         "allow-plugins": {
