@@ -97,6 +97,7 @@
             "dealerdirect/phpcodesniffer-composer-installer": true,
             "cweagans/composer-patches": true,
             "drupal/core-composer-scaffold": true,
+            "drupal/core-project-message": true,
             "drupalspoons/composer-plugin": true,
             "phpstan/extension-installer": true,
             "php-http/discovery": true,
