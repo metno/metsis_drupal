@@ -1005,7 +1005,6 @@ function metsis_search_update_10310() {
   $config->save();
 }
 
-
 /**
  * Implements hook_views_data().
  */

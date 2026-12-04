@@ -181,15 +181,15 @@ dmypy.json
 .pyre/
 
 #Ignore contrib and metno
-contrib/
-metno/
+#contrib/
+#metno/
 
 #Ignore other folders
 media_migration/
 sios_fix/
 nordatanet/
 # End of https://www.gitignore.io/api/python,drupal7,netbeans
-web/
+#web/
 recipes/
 vendor/
 node_modules/
