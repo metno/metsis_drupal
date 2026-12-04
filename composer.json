@@ -89,7 +89,7 @@
         "drupal/sdc_devel": "^1.0"
     },
     "conflict": {
-    	"drupal/core": "11.5"
+        "drupal/core": "11.5"
     },
     "config": {
         "allow-plugins": {
