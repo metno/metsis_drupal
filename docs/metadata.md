@@ -48,6 +48,21 @@ a usable URL remain plain text; valid URL-only entries use the translated label
 “Data center”. An entirely empty entry is omitted. Both templates use the
 [`data_center` component](../components/data_center).
 
+### Project
+
+Metadata pages and dynamic landing pages share a **Project** section after
+Data center when present, otherwise after Personnel (or first when Personnel
+is absent). The normalizer reads `project_long_name`, `project_name`, and
+`project_short_name` as multivalued Solr fields and pairs their values by index.
+For each project, the long name is preferred, followed by the combined name
+and then the short name. Multiple projects render as a bulleted list, with
+each distinct short name beneath its matching project. A single project keeps
+the compact presentation. Duplicate or longer short names are omitted, and
+empty projects are not rendered.
+
+The section uses the dedicated [`project` component](../components/project).
+Project names are plain text; this component does not render a resource link.
+
 ### License
 
 The summary **License** row shows `use_constraint_identifier`, linked to
@@ -79,9 +94,9 @@ dataset pages directly from Solr, including metadata summaries, personnel cards,
 parent/child context, map previews, export, and visualisation controls.
 It provides a document-like presentation consistent with the search metadata UI.
 
-Normalized landing-page cache keys use `dataset:v3:` so entries cached before
-data-center support and the license-text fallback are rebuilt even when source
-timestamps have not changed.
+Normalized landing-page cache keys use `dataset:v5:` so entries cached before
+Project section support are rebuilt even when source timestamps have not
+changed.
 Existing dataset cache tags and timestamp-based refresh behavior are preserved.
 
 ## 4. NBS Extensions

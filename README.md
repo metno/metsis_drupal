@@ -64,6 +64,8 @@ and `nbs_extensions` for product-aware NetCDF on-demand requests.
 
 Metadata details and dynamic landing pages share an accessible
 [Data center section](docs/metadata.md#data-center) with name fallbacks and
+optional short-name subtext, and a [Project section](docs/metadata.md#project)
+with paired multivalued names, bulleted lists for multiple projects, and
 optional short-name subtext.
 
 The shared [search layout](docs/search-and-views.md#2-layout-and-templates)

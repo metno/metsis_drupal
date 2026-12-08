@@ -517,6 +517,108 @@ final class MetadataDocumentNormalizerTest extends TestCase {
   }
 
   /**
+   * Tests project-section name fallback and duplicate short-name handling.
+   *
+   * @param array<string, mixed> $document
+   *   Source fields.
+   * @param array{projects: list<array{name: string, short_name: string}>}|null $expected
+   *   Expected normalized projects, or NULL when the section is omitted.
+   */
+  #[DataProvider('projectDocuments')]
+  public function testProjectSection(array $document, ?array $expected): void {
+    $sections = array_column($this->normalizer->buildSections($document), NULL, 'field');
+    if ($expected === NULL) {
+      self::assertArrayNotHasKey('project', $sections);
+      return;
+    }
+
+    self::assertSame('Project', $sections['project']['title']);
+    self::assertSame($expected, $sections['project']['value']);
+    self::assertArrayNotHasKey('keywords', $sections);
+  }
+
+  /**
+   * Provides project names, fallbacks and empty-field cases.
+   *
+   * @return iterable<string, array>
+   *   Source documents and expected normalized values.
+   */
+  public static function projectDocuments(): iterable {
+    yield 'all fields' => [
+      [
+        'project_name' => 'ARCP',
+        'project_short_name' => 'ARCP',
+        'project_long_name' => 'Arctic Climate Predictions',
+      ],
+      ['projects' => [['name' => 'Arctic Climate Predictions', 'short_name' => 'ARCP']]],
+    ];
+    yield 'combined name fallback' => [
+      ['project_name' => 'Polar Research', 'project_short_name' => 'PR'],
+      ['projects' => [['name' => 'Polar Research', 'short_name' => 'PR']]],
+    ];
+    yield 'short name fallback' => [
+      ['project_short_name' => 'Polar Research'],
+      ['projects' => [['name' => 'Polar Research', 'short_name' => '']]],
+    ];
+    yield 'short name already in long name' => [
+      [
+        'project_long_name' => 'Arctic Climate Predictions (ARCP)',
+        'project_short_name' => 'ARCP',
+      ],
+      ['projects' => [['name' => 'Arctic Climate Predictions (ARCP)', 'short_name' => '']]],
+    ];
+    yield 'array wrapped and whitespace normalized' => [
+      [
+        'project_long_name' => [' Arctic  Climate '],
+        'project_short_name' => [' ACP '],
+      ],
+      ['projects' => [['name' => 'Arctic Climate', 'short_name' => 'ACP']]],
+    ];
+    yield 'multivalued fields stay paired' => [
+      [
+        'project_long_name' => [
+          'Spatiotemporal variability in mortality and growth of fish larvae and zooplankton in the Lofoten-Barents Sea ecosystem',
+          'The Nansen Legacy',
+        ],
+        'project_name' => ['SVIM', 'NLEG'],
+        'project_short_name' => ['SVIM', 'NLEG'],
+      ],
+      [
+        'projects' => [
+          [
+            'name' => 'Spatiotemporal variability in mortality and growth of fish larvae and zooplankton in the Lofoten-Barents Sea ecosystem',
+            'short_name' => 'SVIM',
+          ],
+          ['name' => 'The Nansen Legacy', 'short_name' => 'NLEG'],
+        ],
+      ],
+    ];
+    yield 'empty values preserve field alignment' => [
+      [
+        'project_long_name' => ['First project', '', 'Third project'],
+        'project_name' => ['F1', 'Second project', 'T3'],
+        'project_short_name' => ['F1', 'S2', 'T3'],
+      ],
+      [
+        'projects' => [
+          ['name' => 'First project', 'short_name' => 'F1'],
+          ['name' => 'Second project', 'short_name' => 'S2'],
+          ['name' => 'Third project', 'short_name' => 'T3'],
+        ],
+      ],
+    ];
+    yield 'absent' => [[], NULL];
+    yield 'empty fields' => [
+      [
+        'project_long_name' => ' ',
+        'project_name' => NULL,
+        'project_short_name' => [],
+      ],
+      NULL,
+    ];
+  }
+
+  /**
    * Create a minimal concept info array for test assertions.
    *
    * @param string $uri

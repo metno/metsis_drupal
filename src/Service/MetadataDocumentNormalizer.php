@@ -281,6 +281,21 @@ final class MetadataDocumentNormalizer {
       array_splice($sections, $position, 0, [$data_center]);
     }
 
+    $project = $this->buildProjectSection($document);
+    if ($project !== NULL) {
+      $position = 0;
+      foreach ($sections as $index => $section) {
+        if ($section['field'] === 'personnel_json') {
+          $position = $index + 1;
+        }
+        if ($section['field'] === 'data_center') {
+          $position = $index + 1;
+          break;
+        }
+      }
+      array_splice($sections, $position, 0, [$project]);
+    }
+
     // Time and geography section with geometry map.
     $time_geography_data = $this->extractSimpleFieldsWithLabels($document, [
       'temporal_extent_start_date' => 'Start date',
@@ -364,13 +379,113 @@ final class MetadataDocumentNormalizer {
    *   Normalized section, or NULL when no name or usable URL is available.
    */
   private function buildDataCenterSection(array $document): ?array {
+    $names = $this->buildNamedSectionValues($document, 'data_center');
+
+    $url = $this->normalizeUri($document['data_center_url'] ?? '');
+    if (!in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], TRUE)) {
+      $url = '';
+    }
+    if ($names['name'] === '' && $url === '') {
+      return NULL;
+    }
+
+    return [
+      'title' => 'Data center',
+      'field' => 'data_center',
+      'is_structured' => FALSE,
+      'value' => [
+        'name' => $names['name'],
+        'short_name' => $names['short_name'],
+        'resource_url' => $url,
+      ],
+    ];
+  }
+
+  /**
+   * Builds a project section from stored Solr fields.
+   *
+   * @param array<string, mixed> $document
+   *   Solr document.
+   *
+   * @return array<string, mixed>|null
+   *   Normalized section, or NULL when no project name is available.
+   */
+  private function buildProjectSection(array $document): ?array {
+    $values = [];
+    foreach (['long_name', 'name', 'short_name'] as $field) {
+      $values[$field] = $this->extractProjectFieldValues($document['project_' . $field] ?? '');
+    }
+
+    $projects = [];
+    $count = max(array_map('count', $values));
+    for ($index = 0; $index < $count; $index++) {
+      $project_document = [];
+      foreach ($values as $field => $field_values) {
+        $project_document['project_' . $field] = $field_values[$index] ?? '';
+      }
+
+      $names = $this->buildNamedSectionValues($project_document, 'project');
+      if ($names['name'] !== '') {
+        $projects[] = $names;
+      }
+    }
+
+    if ($projects === []) {
+      return NULL;
+    }
+
+    return [
+      'title' => 'Project',
+      'field' => 'project',
+      'is_structured' => FALSE,
+      'value' => [
+        'projects' => $projects,
+      ],
+    ];
+  }
+
+  /**
+   * Extracts project field values without losing multivalue positions.
+   *
+   * @param mixed $value
+   *   Solr field value.
+   *
+   * @return string[]
+   *   Project values, including empty placeholders for alignment.
+   */
+  private function extractProjectFieldValues(mixed $value): array {
+    if (!is_array($value)) {
+      return $this->extractInlineValues($value);
+    }
+
+    $values = [];
+    foreach ($value as $item) {
+      $values[] = implode(', ', $this->extractInlineValues($item));
+    }
+
+    return $values;
+  }
+
+  /**
+   * Normalizes the primary and distinct short name for a named section.
+   *
+   * @param array<string, mixed> $document
+   *   Solr document.
+   * @param string $prefix
+   *   Solr field prefix.
+   *
+   * @return array{name: string, short_name: string}
+   *   Normalized primary and short names.
+   */
+  private function buildNamedSectionValues(array $document, string $prefix): array {
     $names = [];
     foreach (['long_name', 'name', 'short_name'] as $field) {
-      $text = implode(', ', $this->extractInlineValues($document['data_center_' . $field] ?? ''));
-      $names[$field] = preg_replace('/\s+/', ' ', $text);
+      $text = implode(', ', $this->extractInlineValues($document[$prefix . '_' . $field] ?? ''));
+      $names[$field] = (string) preg_replace('/\s+/', ' ', $text);
     }
     $name = $names['long_name'] ?: ($names['name'] ?: $names['short_name']);
     $short_name = $names['short_name'];
+
     // Match complete labels, not an acronym embedded in an unrelated word.
     $included = $short_name !== '' && preg_match(
       '/(?<![\p{L}\p{N}])' . preg_quote($short_name, '/') . '(?![\p{L}\p{N}])/iu',
@@ -380,23 +495,9 @@ final class MetadataDocumentNormalizer {
       $short_name = '';
     }
 
-    $url = $this->normalizeUri($document['data_center_url'] ?? '');
-    if (!in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], TRUE)) {
-      $url = '';
-    }
-    if ($name === '' && $url === '') {
-      return NULL;
-    }
-
     return [
-      'title' => 'Data center',
-      'field' => 'data_center',
-      'is_structured' => FALSE,
-      'value' => [
-        'name' => $name,
-        'short_name' => $short_name,
-        'resource_url' => $url,
-      ],
+      'name' => $name,
+      'short_name' => $short_name,
     ];
   }
 
@@ -1902,25 +2003,11 @@ final class MetadataDocumentNormalizer {
       $keywords_by_vocab['Other Keywords'] = $this->toInlineText($document['keywords_none'] ?? []);
     }
 
-    // Project information.
-    $project_data = [];
-    if (array_key_exists('project_short_name', $document)) {
-      $project_data['Project short name'] = $this->toInlineText($document['project_short_name'] ?? []);
-    }
-    if (array_key_exists('project_long_name', $document)) {
-      $project_data['Project long name'] = $this->toInlineText($document['project_long_name'] ?? []);
-    }
-    if (array_key_exists('project_name', $document)) {
-      $project_data['Project name'] = $this->toInlineText($document['project_name'] ?? []);
-    }
-
-    $all_values = array_merge($keywords_by_vocab, $project_data);
-
     return [
       'title' => 'Keywords and classification',
       'field' => 'keywords',
       'is_structured' => FALSE,
-      'value' => $all_values,
+      'value' => $keywords_by_vocab,
       'keywords_by_vocab' => $keywords_by_vocab,
     ];
   }
