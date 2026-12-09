@@ -1,0 +1,25 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: Project
+status: stable
+group: metsis
+description: A normalized project name with optional distinct short-name subtext.
+props:
+  type: object
+  properties:
+    projects:
+      type: array
+      title: Projects
+      items:
+        type: object
+        properties:
+          name:
+            type: string
+            title: Project name
+          short_name:
+            type: string
+            title: Short name
+      examples:
+        - - name: Arctic Climate Predictions
+            short_name: ARCP
+          - name: The Nansen Legacy
+            short_name: NLEG

@@ -1,0 +1,20 @@
+{% if projects|length == 1 %}
+  {% set project = projects|first %}
+  <div {{ attributes.addClass('metsis-project') }}>
+    <span class="metsis-project__name">{{ project.name }}</span>
+    {% if project.short_name %}
+      <span class="metsis-project__short-name">{{ project.short_name }}</span>
+    {% endif %}
+  </div>
+{% elseif projects|length > 1 %}
+  <ul {{ attributes.addClass('metsis-project-list') }}>
+    {% for project in projects %}
+      <li>
+        <span class="metsis-project__name">{{ project.name }}</span>
+        {% if project.short_name %}
+          <span class="metsis-project__short-name">{{ project.short_name }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

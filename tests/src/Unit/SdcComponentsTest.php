@@ -319,11 +319,75 @@ final class SdcComponentsTest extends UnitTestCase {
           ],
         ],
       ]);
-      $this->assertStringContainsString('>Data center</h2>', $html, $template);
+      $this->assertMatchesRegularExpression('/<h2[^>]*>\s*Data center\s*<\/h2>/', $html, $template);
       $this->assertStringContainsString('Norwegian Meteorological Institute', $html, $template);
       $this->assertStringContainsString('metsis-data-center__short-name">METNO</span>', $html, $template);
       $this->assertStringContainsString('href="https://met.no"', $html, $template);
       $this->assertStringContainsString('(opens in a new window)', $html, $template);
+    }
+  }
+
+  /**
+   * Tests project output escapes values and contains no resource link.
+   */
+  public function testProjectRendering(): void {
+    $html = $this->renderComponent('project', [
+      'projects' => [[
+        'name' => 'Project <script>alert(1)</script>',
+        'short_name' => 'ARCP & Co',
+      ],
+      ],
+    ]);
+    $this->assertStringContainsString('Project &lt;script&gt;', $html);
+    $this->assertStringNotContainsString('<script>', $html);
+    $this->assertStringContainsString('ARCP &amp; Co', $html);
+    $this->assertStringNotContainsString('<a ', $html);
+    $this->assertSame('', trim($this->renderComponent('project', ['projects' => []])));
+  }
+
+  /**
+   * Tests multiple projects render as a list with short names paired per item.
+   */
+  public function testMultipleProjectsRenderAsList(): void {
+    $html = $this->renderComponent('project', [
+      'projects' => [
+        ['name' => 'First project', 'short_name' => 'F1'],
+        ['name' => 'Second project', 'short_name' => 'S2'],
+      ],
+    ]);
+    $this->assertStringContainsString('<ul', $html);
+    $this->assertSame(2, substr_count($html, '<li>'));
+    $this->assertStringContainsString('First project', $html);
+    $this->assertStringContainsString('F1', $html);
+    $this->assertStringContainsString('Second project', $html);
+    $this->assertStringContainsString('S2', $html);
+  }
+
+  /**
+   * Tests both metadata templates consume the same normalized project section.
+   */
+  public function testProjectComposition(): void {
+    foreach ([
+      'templates/metadata/metsis-metadata-document.html.twig',
+      'modules/dynamic_landing_pages/templates/dynamic-landing-page.html.twig',
+    ] as $template) {
+      $html = $this->twig()->createTemplate(file_get_contents(self::root() . '/' . $template))->render([
+        'sections' => [
+          [
+            'field' => 'project',
+            'title' => 'Project',
+            'value' => [
+              'projects' => [
+                ['name' => 'Arctic Climate Predictions', 'short_name' => 'ARCP'],
+              ],
+            ],
+          ],
+        ],
+      ]);
+      $this->assertMatchesRegularExpression('/<h2[^>]*>\s*Project\s*<\/h2>/', $html, $template);
+      $this->assertStringContainsString('Arctic Climate Predictions', $html, $template);
+      $this->assertStringContainsString('metsis-project__short-name">ARCP</span>', $html, $template);
+      $this->assertStringNotContainsString('<a ', $html, $template);
     }
   }
 

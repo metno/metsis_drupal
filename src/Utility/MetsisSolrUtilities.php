@@ -12,7 +12,7 @@ final class MetsisSolrUtilities {
   /**
    * Allowed metadata/Solr identifier pattern.
    */
-  private const SOLR_ID_PATTERN = '/^[A-Za-z0-9_.:-]+$/';
+  private const SOLR_ID_PATTERN = '/^[A-Za-z0-9_.:\-\s()]+$/';
 
   /**
    * Converts a metadata identifier to a Solr-compatible ID field syntax.

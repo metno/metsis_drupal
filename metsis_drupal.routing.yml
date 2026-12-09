@@ -47,7 +47,7 @@ metsis_drupal.metadata_export_form:
     _title: "Metadata export"
   requirements:
     _permission: "access metsis metadata export"
-    id: "[A-Za-z0-9_.:-]+"
+    id: "[A-Za-z0-9_.:\\-\\s()]+"
 
 metsis_drupal.metadata_export_download:
   path: "/metsis/metadata/export/download/{id}/{type}"
@@ -56,7 +56,7 @@ metsis_drupal.metadata_export_download:
     _title: "Metadata export download"
   requirements:
     _permission: "access metsis metadata export"
-    id: "[A-Za-z0-9_.:-]+"
+    id: "[A-Za-z0-9_.:\\-\\s()]+"
     type: "[a-z0-9_-]+"
 
 metsis_drupal.metadata_export_htmx_redirect:
@@ -66,7 +66,7 @@ metsis_drupal.metadata_export_htmx_redirect:
     _title: "HTMX Metadata export download redirect"
   requirements:
     _permission: "access metsis metadata export"
-    id: "[A-Za-z0-9_.:-]+"
+    id: "[A-Za-z0-9_.:\\-\\s()]+"
     type: "[a-z0-9_-]+"
   options:
     _htmx_route: true
@@ -78,7 +78,7 @@ metsis_drupal.metadata_document:
     _title: "Metadata document"
   requirements:
     _permission: "access content"
-    id: "[A-Za-z0-9_.:-]+"
+    id: "[A-Za-z0-9_.:\\-\\s()]+"
 
 metsis_drupal.metadata_document_htmx:
   path: "/metsis/metadata/htmx/{id}"
@@ -87,7 +87,7 @@ metsis_drupal.metadata_document_htmx:
     _title: "Metadata document modal"
   requirements:
     _permission: "access content"
-    id: "[A-Za-z0-9_.:-]+"
+    id: "[A-Za-z0-9_.:\\-\\s()]+"
   options:
     _htmx_route: true
 
@@ -98,7 +98,7 @@ metsis_drupal.catalog_htmx_redirect:
     _title: "HTMX catalog redirect"
   requirements:
     _permission: "access content"
-    id: "[A-Za-z0-9_.:-]+"
+    id: "[A-Za-z0-9_.:\\-\\s()]+"
   options:
     _htmx_route: true
 
@@ -109,7 +109,7 @@ metsis_drupal.wms:
     _controller: '\Drupal\metsis_drupal\Controller\WmsController'
   requirements:
     _permission: "access content"
-    id: "[A-Za-z0-9_.:-]+"
+    id: "[A-Za-z0-9_.:\\-\\s()]+"
 
 metsis_drupal.wms_htmx:
   path: "/metsis/wms/htmx/{id}/{mount_id}"
@@ -118,7 +118,7 @@ metsis_drupal.wms_htmx:
     _controller: '\Drupal\metsis_drupal\Controller\WmsController::viewHtmx'
   requirements:
     _permission: "access content"
-    id: "[A-Za-z0-9_.:-]+"
+    id: "[A-Za-z0-9_.:\\-\\s()]+"
     mount_id: "[A-Za-z0-9_-]+"
   options:
     _htmx_route: true

@@ -979,6 +979,10 @@ Run `date` first. Add new entries at top. Include file paths, module names, conf
 ```
 [Add entries here - newest first]
 
+2026-12-08 | TASK: Added multi-project metadata rendering with paired names and a dedicated Project SDC
+           | FILES: src/Service/MetadataDocumentNormalizer.php, modules/dynamic_landing_pages/src/Controller/DynamicLandingPagesController.php, templates/metadata/metsis-metadata-document.html.twig, modules/dynamic_landing_pages/templates/dynamic-landing-page.html.twig, components/project, tests/src/Unit/{MetadataDocumentNormalizerTest,SdcComponentsTest}.php, modules/dynamic_landing_pages/tests/src/Unit/DataCenterCacheTest.php, README.md, docs/metadata.md, DISCUSSIONS_LOG.md
+           | NOTE: Pairs multi-valued project fields by index and uses a bulleted list for multiple projects; short names remain under their matching project. Project values are separate from Keywords; cache keys use v5.
+
 2026-12-01 | TASK: Prepared 4.0.0 release metadata, fresh-install export roles, and SDC citation preview
            | FILES: metsis_drupal.libraries.yml, metsis_drupal.install, modules/{dynamic_landing_pages,nbs_extensions}/*.yml, components/dataset_citation/dataset_citation.component.yml, tests/src/{Kernel/MetsisDrupalInstallUninstallTest,Unit/SdcComponentsTest}.php, README.md, docs/{installation,development/README}.md, DISCUSSIONS_LOG.md
            | NOTE: Versions are maintained manually; both built-in roles receive export access on installation only. QA findings are for separate review; existing worktree changes and Vite assets were preserved.

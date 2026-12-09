@@ -34,7 +34,7 @@ use Solarium\QueryType\Select\Result\Result;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * Tests data-center sections are rebuilt for old landing-page cache entries.
+ * Tests named sections are rebuilt for old landing-page cache entries.
  */
 #[CoversClass(DynamicLandingPagesController::class)]
 #[Group('metsis_drupal')]
@@ -52,6 +52,8 @@ final class DataCenterCacheTest extends UnitTestCase {
       'data_center_long_name' => 'Norwegian Meteorological Institute',
       'data_center_short_name' => 'METNO',
       'data_center_url' => 'https://met.no',
+      'project_long_name' => 'Arctic Climate Predictions',
+      'project_short_name' => 'ARCP',
     ];
     $connector = $this->createMock(SolrConnectorInterface::class);
     $connector->method('getSelectQuery')->willReturnCallback(static fn(): Query => new Query());
@@ -115,7 +117,9 @@ final class DataCenterCacheTest extends UnitTestCase {
     self::assertSame($first['#sections'], $second['#sections']);
     self::assertSame('data_center', $first['#sections'][0]['field']);
     self::assertSame('METNO', $first['#sections'][0]['value']['short_name']);
-    $cached = $cache->get('dataset:v3:no.met.adc:example');
+    self::assertSame('project', $first['#sections'][1]['field']);
+    self::assertSame('ARCP', $first['#sections'][1]['value']['projects'][0]['short_name']);
+    $cached = $cache->get('dataset:v5:no.met.adc:example');
     self::assertNotFalse($cached);
     self::assertSame($first['#sections'], $cached->data['sections']);
     self::assertSame(['dynamic_landing_pages:dataset:no.met.adc:example'], $cached->tags);
