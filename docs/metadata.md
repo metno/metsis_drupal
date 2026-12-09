@@ -93,6 +93,9 @@ for rendering/export services.
 dataset pages directly from Solr, including metadata summaries, personnel cards,
 parent/child context, map previews, export, and visualisation controls.
 It provides a document-like presentation consistent with the search metadata UI.
+Collection pages with a Solr ID show the same **Open this collection in
+catalog** button as metadata dialogs, navigating to the collection's child
+datasets.
 
 Normalized landing-page cache keys use `dataset:v5:` so entries cached before
 Project section support are rebuilt even when source timestamps have not

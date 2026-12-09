@@ -242,10 +242,10 @@ final class DynamicLandingPagesController extends ControllerBase {
 
     // Null-coalesce for cache items written before this key existed.
     $parent_child = $data['parent_child'] ?? NULL;
-    if (is_array($parent_child) && !empty($parent_child['is_parent']) && !empty($parent_child['catalog_identifier'])) {
+    if (is_array($parent_child) && !empty($parent_child['is_parent']) && !empty($parent_child['catalog_solr_id'])) {
       // Built fresh on every request (not cached) since it carries an
       // HTMX-bound render array.
-      $parent_child['catalog_button'] = $this->catalogButtonBuilder->build($parent_child['catalog_identifier']);
+      $parent_child['catalog_button'] = $this->catalogButtonBuilder->build($parent_child['catalog_solr_id']);
     }
     $visualisations = $this->visualisationBuilder->build(
       $data['raw_solr_doc'],

@@ -979,6 +979,10 @@ Run `date` first. Add new entries at top. Include file paths, module names, conf
 ```
 [Add entries here - newest first]
 
+2026-12-09 | PROBLEM/SOLUTION: Restored the catalog button on dynamic collection landing pages
+           | FILES: modules/dynamic_landing_pages/src/Controller/DynamicLandingPagesController.php, modules/dynamic_landing_pages/tests/src/Unit/DataCenterCacheTest.php, README.md, docs/metadata.md, DISCUSSIONS_LOG.md
+           | NOTE: Uses the normalized Solr ID on fresh and cached pages; non-collections and collections without a Solr ID omit the button.
+
 2026-12-08 | TASK: Added multi-project metadata rendering with paired names and a dedicated Project SDC
            | FILES: src/Service/MetadataDocumentNormalizer.php, modules/dynamic_landing_pages/src/Controller/DynamicLandingPagesController.php, templates/metadata/metsis-metadata-document.html.twig, modules/dynamic_landing_pages/templates/dynamic-landing-page.html.twig, components/project, tests/src/Unit/{MetadataDocumentNormalizerTest,SdcComponentsTest}.php, modules/dynamic_landing_pages/tests/src/Unit/DataCenterCacheTest.php, README.md, docs/metadata.md, DISCUSSIONS_LOG.md
            | NOTE: Pairs multi-valued project fields by index and uses a bulleted list for multiple projects; short names remain under their matching project. Project values are separate from Keywords; cache keys use v5.

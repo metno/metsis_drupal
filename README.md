@@ -67,6 +67,8 @@ Metadata details and dynamic landing pages share an accessible
 optional short-name subtext, and a [Project section](docs/metadata.md#project)
 with paired multivalued names, bulleted lists for multiple projects, and
 optional short-name subtext.
+Collection landing pages also provide the metadata dialog's
+[catalog button](docs/metadata.md#3-dynamic-landing-pages).
 
 The shared [search layout](docs/search-and-views.md#2-layout-and-templates)
 adapts to the theme's available content width. Result cards and temporal
