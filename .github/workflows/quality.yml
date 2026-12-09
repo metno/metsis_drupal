@@ -139,7 +139,7 @@ jobs:
         id: chrome
         uses: browser-actions/setup-chrome@v2
         with:
-          chrome-version: stable
+          chrome-version: "158.0.8127.107"
           install-chromedriver: true
 
       - name: Run PHPUnit
@@ -157,7 +157,7 @@ jobs:
 
           (
             cd "$GITHUB_WORKSPACE/web"
-            PHP_CLI_SERVER_WORKERS=4 exec php -S 127.0.0.1:8888 \
+            exec php -S 127.0.0.1:8888 \
               -t "$GITHUB_WORKSPACE/web" "$GITHUB_WORKSPACE/web/.ht.router.php"
           ) > .artifacts/php-server.log 2>&1 &
           server_pid=$!

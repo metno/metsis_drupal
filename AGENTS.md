@@ -979,6 +979,10 @@ Run `date` first. Add new entries at top. Include file paths, module names, conf
 ```
 [Add entries here - newest first]
 
+2026-12-09 | PROBLEM/SOLUTION: Stabilized GitHub Actions PHPUnit browser/functional process isolation
+           | FILES: .github/workflows/quality.yml, docs/development/README.md, DISCUSSIONS_LOG.md
+           | NOTE: Pinned Chrome/ChromeDriver 158.0.8127.107 after Chrome 159 replaced the previously successful browser pair; removed PHP built-in-server worker forking to avoid separate-process/SQLite races. Focused local NBS and map browser tests pass.
+
 2026-12-09 | PROBLEM/SOLUTION: Restored the catalog button on dynamic collection landing pages
            | FILES: modules/dynamic_landing_pages/src/Controller/DynamicLandingPagesController.php, modules/dynamic_landing_pages/tests/src/Unit/DataCenterCacheTest.php, README.md, docs/metadata.md, DISCUSSIONS_LOG.md
            | NOTE: Uses the normalized Solr ID on fresh and cached pages; non-collections and collections without a Solr ID omit the button.
