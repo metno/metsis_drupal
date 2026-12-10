@@ -1,6 +1,6 @@
 name: "METSIS Dynamic Landing Pages"
 type: module
-version: 4.0.1
+version: 4.0.2
 description: "Dynamic landing pages for ADC/METSIS datasets"
 package: METNO
 core_version_requirement: ^11.4 || ^12

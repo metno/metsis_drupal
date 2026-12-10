@@ -3,11 +3,11 @@
 ![Drupal](https://img.shields.io/badge/Drupal-11-0678BE?style=for-the-badge&logo=drupal&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge&logo=php&logoColor=white)
 
-[![ESLint](https://img.shields.io/github/actions/workflow/status/metno/metsis_drupal/quality.yml?job=ESLint&label=ESLint&style=flat-square)](https://github.com/metno/metsis_drupal/actions/workflows/quality.yml)
-[![Prettier](https://img.shields.io/github/actions/workflow/status/metno/metsis_drupal/quality.yml?job=Prettier%20Check&label=Prettier&style=flat-square)](https://github.com/metno/metsis_drupal/actions/workflows/quality.yml)
-[![PHPStan](https://img.shields.io/github/actions/workflow/status/metno/metsis_drupal/quality.yml?job=PHPStan&label=PHPStan&style=flat-square)](https://github.com/metno/metsis_drupal/actions/workflows/quality.yml)
-[![PHPCS](https://img.shields.io/github/actions/workflow/status/metno/metsis_drupal/quality.yml?job=PHPCS&label=PHPCS&style=flat-square)](https://github.com/metno/metsis_drupal/actions/workflows/quality.yml)
-[![PHPUnit](https://img.shields.io/github/actions/workflow/status/metno/metsis_drupal/quality.yml?job=PHPUnit&label=PHPUnit&style=flat-square)](https://github.com/metno/metsis_drupal/actions/workflows/quality.yml)
+[![ESLint](https://img.shields.io/github/check-runs/metno/metsis_drupal/4.x?nameFilter=ESLint&label=ESLint&style=flat-square)](https://github.com/metno/metsis_drupal/actions/workflows/quality.yml)
+[![Prettier](https://img.shields.io/github/check-runs/metno/metsis_drupal/4.x?nameFilter=Prettier%20Check&label=Prettier&style=flat-square)](https://github.com/metno/metsis_drupal/actions/workflows/quality.yml)
+[![PHPStan](https://img.shields.io/github/check-runs/metno/metsis_drupal/4.x?nameFilter=PHPStan&label=PHPStan&style=flat-square)](https://github.com/metno/metsis_drupal/actions/workflows/quality.yml)
+[![PHPCS](https://img.shields.io/github/check-runs/metno/metsis_drupal/4.x?nameFilter=PHPCS&label=PHPCS&style=flat-square)](https://github.com/metno/metsis_drupal/actions/workflows/quality.yml)
+[![PHPUnit](https://img.shields.io/github/check-runs/metno/metsis_drupal/4.x?nameFilter=PHPUnit&label=PHPUnit&style=flat-square)](https://github.com/metno/metsis_drupal/actions/workflows/quality.yml)
 
 ## Table of contents
 
@@ -39,6 +39,9 @@ Drupal test site. See the [architecture guide](docs/architecture.md),
 
 ## 3. Installation
 
+Search API Solr 4.4.0 requires a Composer patch for compatibility with Search
+API Autocomplete 1.13; see the installation guide.
+
 Follow the [installation and configuration guide](docs/installation.md) for
 dependencies, enabling the module, Solr setup, shipped autocomplete, and upgrades.
 For a local checkout, use the [DDEV development guide](docs/development/README.md#1-ddev-setup).
@@ -67,6 +70,8 @@ Metadata details and dynamic landing pages share an accessible
 optional short-name subtext, and a [Project section](docs/metadata.md#project)
 with paired multivalued names, bulleted lists for multiple projects, and
 optional short-name subtext.
+Collection landing pages also provide the metadata dialog's
+[catalog button](docs/metadata.md#3-dynamic-landing-pages).
 
 The shared [search layout](docs/search-and-views.md#2-layout-and-templates)
 adapts to the theme's available content width. Result cards and temporal

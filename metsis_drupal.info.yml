@@ -1,6 +1,6 @@
 name: METSIS Search
 type: module
-version: 4.0.1
+version: 4.0.2
 description: Drupal interactive search frontend for the MET Norway Scientific Information System (METSIS).
 package: METNO
 core_version_requirement: ^11.4 || ^12

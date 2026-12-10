@@ -30,6 +30,50 @@ install its Composer dependencies through the site's Composer setup.
 The repository itself is module-first, not a complete recommended-project site.
 For the disposable local test site, follow [DDEV setup](development/README.md#1-ddev-setup).
 
+Search API Solr 4.4.0 needs the included
+[`autocomplete-return-type.patch`](../patches/contrib/search_api_solr/autocomplete-return-type.patch)
+with Search API Autocomplete 1.13. This repository's root Composer setup applies
+it automatically. For a separate Drupal project, configure Composer Patches in
+the site's root Composer project and reference the patch there; dependency
+patch settings and relative paths must not be assumed to apply automatically.
+Remove the patch once using an upstream Solr release that includes the fix.
+
+For example, copy the patch to `patches/autocomplete-return-type.patch` in the
+site's root before installing or updating dependencies, then include these
+settings in the site's `composer.json`:
+
+```json
+{
+  "require": {
+    "cweagans/composer-patches": "^1.7"
+  },
+  "config": {
+    "allow-plugins": {
+      "cweagans/composer-patches": true
+    }
+  },
+  "extra": {
+    "composer-exit-on-patch-failure": true,
+    "patches-ignore": {
+      "metno/metsis_drupal": {
+        "drupal/search_api_solr": [
+          "patches/contrib/search_api_solr/autocomplete-return-type.patch"
+        ]
+      }
+    },
+    "patches": {
+      "drupal/search_api_solr": {
+        "Fix Autocomplete 1.13 compatibility": "patches/autocomplete-return-type.patch"
+      }
+    }
+  }
+}
+```
+
+Merge these entries into the existing sections rather than replacing them.
+`patches-ignore` prevents the module's dependency declaration from applying
+the same patch a second time with a path relative to the site root.
+
 From the Drupal project root:
 
 ```bash

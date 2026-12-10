@@ -979,6 +979,18 @@ Run `date` first. Add new entries at top. Include file paths, module names, conf
 ```
 [Add entries here - newest first]
 
+2026-12-10 | PROBLEM/SOLUTION: Fixed CI fatal from incompatible Search API autocomplete releases
+           | FILES: composer.json, patches/contrib/search_api_solr, .github/workflows/quality.yml, tests/src/Unit/SolrAutocompleteCompatibilityTest.php, README.md, docs/{installation,development/README}.md, DISCUSSIONS_LOG.md
+           | NOTE: Patches Solr 4.4.0's Terms suggester for Autocomplete 1.13; focused tests also pass with 1.12. Includes hidden CI diagnostic logs. The earlier Chrome/server change did not resolve this failure.
+
+2026-12-09 | PROBLEM/SOLUTION: Stabilized GitHub Actions PHPUnit browser/functional process isolation
+           | FILES: .github/workflows/quality.yml, docs/development/README.md, DISCUSSIONS_LOG.md
+           | NOTE: Pinned Chrome/ChromeDriver 158.0.8127.107 and removed PHP built-in-server worker forking; focused local tests passed, but the CI failure persisted.
+
+2026-12-09 | PROBLEM/SOLUTION: Restored the catalog button on dynamic collection landing pages
+           | FILES: modules/dynamic_landing_pages/src/Controller/DynamicLandingPagesController.php, modules/dynamic_landing_pages/tests/src/Unit/DataCenterCacheTest.php, README.md, docs/metadata.md, DISCUSSIONS_LOG.md
+           | NOTE: Uses the normalized Solr ID on fresh and cached pages; non-collections and collections without a Solr ID omit the button.
+
 2026-12-08 | TASK: Added multi-project metadata rendering with paired names and a dedicated Project SDC
            | FILES: src/Service/MetadataDocumentNormalizer.php, modules/dynamic_landing_pages/src/Controller/DynamicLandingPagesController.php, templates/metadata/metsis-metadata-document.html.twig, modules/dynamic_landing_pages/templates/dynamic-landing-page.html.twig, components/project, tests/src/Unit/{MetadataDocumentNormalizerTest,SdcComponentsTest}.php, modules/dynamic_landing_pages/tests/src/Unit/DataCenterCacheTest.php, README.md, docs/metadata.md, DISCUSSIONS_LOG.md
            | NOTE: Pairs multi-valued project fields by index and uses a bulleted list for multiple projects; short names remain under their matching project. Project values are separate from Keywords; cache keys use v5.
