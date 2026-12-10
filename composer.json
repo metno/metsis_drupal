@@ -36,7 +36,7 @@
         "drupal/search_api_solr": "^4.4",
         "drupal/vite": "^1.5",
         "drupal/facets": "^3.0",
-        "drupal/search_api_autocomplete": "^1.10",
+        "drupal/search_api_autocomplete": "~1.12.0",
         "drupal/better_exposed_filters": "^8",
         "drupal/redis": "^1",
         "drupal/leaflet": "^10.4",

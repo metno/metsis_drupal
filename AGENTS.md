@@ -979,9 +979,13 @@ Run `date` first. Add new entries at top. Include file paths, module names, conf
 ```
 [Add entries here - newest first]
 
+2026-12-10 | PROBLEM/SOLUTION: Fixed CI fatal from incompatible Search API autocomplete releases
+           | FILES: composer.json, patches/contrib/search_api_solr, .github/workflows/quality.yml, tests/src/Unit/SolrAutocompleteCompatibilityTest.php, README.md, docs/{installation,development/README}.md, DISCUSSIONS_LOG.md
+           | NOTE: Patches Solr 4.4.0's Terms suggester for Autocomplete 1.13; focused tests also pass with 1.12. Includes hidden CI diagnostic logs. The earlier Chrome/server change did not resolve this failure.
+
 2026-12-09 | PROBLEM/SOLUTION: Stabilized GitHub Actions PHPUnit browser/functional process isolation
            | FILES: .github/workflows/quality.yml, docs/development/README.md, DISCUSSIONS_LOG.md
-           | NOTE: Pinned Chrome/ChromeDriver 158.0.8127.107 after Chrome 159 replaced the previously successful browser pair; removed PHP built-in-server worker forking to avoid separate-process/SQLite races. Focused local NBS and map browser tests pass.
+           | NOTE: Pinned Chrome/ChromeDriver 158.0.8127.107 and removed PHP built-in-server worker forking; focused local tests passed, but the CI failure persisted.
 
 2026-12-09 | PROBLEM/SOLUTION: Restored the catalog button on dynamic collection landing pages
            | FILES: modules/dynamic_landing_pages/src/Controller/DynamicLandingPagesController.php, modules/dynamic_landing_pages/tests/src/Unit/DataCenterCacheTest.php, README.md, docs/metadata.md, DISCUSSIONS_LOG.md

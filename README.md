@@ -39,6 +39,9 @@ Drupal test site. See the [architecture guide](docs/architecture.md),
 
 ## 3. Installation
 
+Search API Solr 4.4.0 requires a Composer patch for compatibility with Search
+API Autocomplete 1.13; see the installation guide.
+
 Follow the [installation and configuration guide](docs/installation.md) for
 dependencies, enabling the module, Solr setup, shipped autocomplete, and upgrades.
 For a local checkout, use the [DDEV development guide](docs/development/README.md#1-ddev-setup).
