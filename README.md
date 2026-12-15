@@ -68,8 +68,7 @@ and `nbs_extensions` for product-aware NetCDF on-demand requests.
 Metadata details and dynamic landing pages share an accessible
 [Data center section](docs/metadata.md#data-center) with name fallbacks and
 optional short-name subtext, and a [Project section](docs/metadata.md#project)
-with paired multivalued names, bulleted lists for multiple projects, and
-optional short-name subtext.
+using `project_name`, with bulleted lists for multiple projects.
 Collection landing pages also provide the metadata dialog's
 [catalog button](docs/metadata.md#3-dynamic-landing-pages).
 
@@ -102,6 +101,8 @@ and landing pages fall back to the [license text](docs/metadata.md#license)
 when no license identifier exists. Result maps list overlapping feature titles
 on hover and open a [feature popup](docs/maps.md) with dataset details on click.
 Single-product WMS visualisations retain zoom and position when changing layers.
+Bokeh plots are [cached per dataset URL and feature type](docs/maps.md#3-wms-and-dataset-visualisation);
+failed plot requests are not cached.
 
 ## 5. Development and testing
 

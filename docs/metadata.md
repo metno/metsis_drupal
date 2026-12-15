@@ -52,13 +52,10 @@ a usable URL remain plain text; valid URL-only entries use the translated label
 
 Metadata pages and dynamic landing pages share a **Project** section after
 Data center when present, otherwise after Personnel (or first when Personnel
-is absent). The normalizer reads `project_long_name`, `project_name`, and
-`project_short_name` as multivalued Solr fields and pairs their values by index.
-For each project, the long name is preferred, followed by the combined name
-and then the short name. Multiple projects render as a bulleted list, with
-each distinct short name beneath its matching project. A single project keeps
-the compact presentation. Duplicate or longer short names are omitted, and
-empty projects are not rendered.
+is absent). The normalizer reads only the multivalued `project_name` Solr
+field. It does not use `project_long_name` or `project_short_name`, because
+their values cannot reliably be paired. Multiple names render as a bulleted
+list; a single name renders without bullets. Empty values are omitted.
 
 The section uses the dedicated [`project` component](../components/project).
 Project names are plain text; this component does not render a resource link.
@@ -97,9 +94,8 @@ Collection pages with a Solr ID show the same **Open this collection in
 catalog** button as metadata dialogs, navigating to the collection's child
 datasets.
 
-Normalized landing-page cache keys use `dataset:v5:` so entries cached before
-Project section support are rebuilt even when source timestamps have not
-changed.
+Normalized landing-page cache keys use `dataset:v6:` so entries with the old
+Project representation are rebuilt even when source timestamps have not changed.
 Existing dataset cache tags and timestamp-based refresh behavior are preserved.
 
 ## 4. NBS Extensions

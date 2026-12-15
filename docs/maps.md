@@ -76,7 +76,21 @@ Single-product WMS maps initially fit the product extent. Changing the layer
 preserves the user's zoom and map position so layers can be compared over the
 same area of interest.
 
+Bokeh responses from `/services/bokeh-plot/get` vary by the `url` and
+`feature_type` query parameters. Repeating the same pair can reuse a cached
+plot; other datasets and feature types have separate entries. Successful plots
+carry the `config:metsis_drupal.settings` cache tag, so changing the configured
+API endpoint invalidates them. No time-based plot expiry is imposed.
+Missing-input and backend-failure responses disable both Dynamic Page Cache
+and Internal Page Cache. Rebuild Drupal caches after deploying this change
+to remove previously cached responses without query-parameter variation.
+
 ## 4. Regression coverage
+
+[`BokehPlotCacheTest.php`](../tests/src/Kernel/BokehPlotCacheTest.php) exercises
+HTMX rendering and Dynamic Page Cache for anonymous and authenticated users,
+query variants, repeat cache hits, settings invalidation, and error recovery
+using a mocked HTTP client rather than the external plotting API.
 
 [`MetsisMapsTest.php`](../tests/src/FunctionalJavascript/MetsisMapsTest.php)
 checks rendered canvases/heights, bbox tab switching, AJAX replacement, and

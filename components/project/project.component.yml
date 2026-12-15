@@ -2,7 +2,7 @@
 name: Project
 status: stable
 group: metsis
-description: A normalized project name with optional distinct short-name subtext.
+description: One or more normalized project names.
 props:
   type: object
   properties:
@@ -10,16 +10,7 @@ props:
       type: array
       title: Projects
       items:
-        type: object
-        properties:
-          name:
-            type: string
-            title: Project name
-          short_name:
-            type: string
-            title: Short name
+        type: string
       examples:
-        - - name: Arctic Climate Predictions
-            short_name: ARCP
-          - name: The Nansen Legacy
-            short_name: NLEG
+        - - Arctic Climate Predictions
+          - The Nansen Legacy

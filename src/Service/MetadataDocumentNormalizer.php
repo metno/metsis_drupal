@@ -411,25 +411,7 @@ final class MetadataDocumentNormalizer {
    *   Normalized section, or NULL when no project name is available.
    */
   private function buildProjectSection(array $document): ?array {
-    $values = [];
-    foreach (['long_name', 'name', 'short_name'] as $field) {
-      $values[$field] = $this->extractProjectFieldValues($document['project_' . $field] ?? '');
-    }
-
-    $projects = [];
-    $count = max(array_map('count', $values));
-    for ($index = 0; $index < $count; $index++) {
-      $project_document = [];
-      foreach ($values as $field => $field_values) {
-        $project_document['project_' . $field] = $field_values[$index] ?? '';
-      }
-
-      $names = $this->buildNamedSectionValues($project_document, 'project');
-      if ($names['name'] !== '') {
-        $projects[] = $names;
-      }
-    }
-
+    $projects = $this->extractInlineValues($document['project_name'] ?? NULL);
     if ($projects === []) {
       return NULL;
     }
@@ -442,28 +424,6 @@ final class MetadataDocumentNormalizer {
         'projects' => $projects,
       ],
     ];
-  }
-
-  /**
-   * Extracts project field values without losing multivalue positions.
-   *
-   * @param mixed $value
-   *   Solr field value.
-   *
-   * @return string[]
-   *   Project values, including empty placeholders for alignment.
-   */
-  private function extractProjectFieldValues(mixed $value): array {
-    if (!is_array($value)) {
-      return $this->extractInlineValues($value);
-    }
-
-    $values = [];
-    foreach ($value as $item) {
-      $values[] = implode(', ', $this->extractInlineValues($item));
-    }
-
-    return $values;
   }
 
   /**

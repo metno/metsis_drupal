@@ -517,11 +517,11 @@ final class MetadataDocumentNormalizerTest extends TestCase {
   }
 
   /**
-   * Tests project-section name fallback and duplicate short-name handling.
+   * Tests that only project_name values populate the project section.
    *
    * @param array<string, mixed> $document
    *   Source fields.
-   * @param array{projects: list<array{name: string, short_name: string}>}|null $expected
+   * @param array{projects: list<string>}|null $expected
    *   Expected normalized projects, or NULL when the section is omitted.
    */
   #[DataProvider('projectDocuments')]
@@ -538,74 +538,35 @@ final class MetadataDocumentNormalizerTest extends TestCase {
   }
 
   /**
-   * Provides project names, fallbacks and empty-field cases.
+   * Provides project names, unrelated fields and empty-field cases.
    *
    * @return iterable<string, array>
    *   Source documents and expected normalized values.
    */
   public static function projectDocuments(): iterable {
-    yield 'all fields' => [
+    yield 'single scalar with conflicting fields' => [
       [
         'project_name' => 'ARCP',
-        'project_short_name' => 'ARCP',
+        'project_short_name' => 'Different abbreviation',
         'project_long_name' => 'Arctic Climate Predictions',
       ],
-      ['projects' => [['name' => 'Arctic Climate Predictions', 'short_name' => 'ARCP']]],
+      ['projects' => ['ARCP']],
     ];
-    yield 'combined name fallback' => [
-      ['project_name' => 'Polar Research', 'project_short_name' => 'PR'],
-      ['projects' => [['name' => 'Polar Research', 'short_name' => 'PR']]],
+    yield 'multivalued names with unrelated fields' => [
+      [
+        'project_name' => ['  Project, Alpha  ', '', 'The Nansen Legacy'],
+        'project_long_name' => ['Unrelated long name'],
+        'project_short_name' => ['NLEG', 'SVIM', 'Extra'],
+      ],
+      ['projects' => ['Project, Alpha', 'The Nansen Legacy']],
     ];
-    yield 'short name fallback' => [
-      ['project_short_name' => 'Polar Research'],
-      ['projects' => [['name' => 'Polar Research', 'short_name' => '']]],
+    yield 'single nonempty array value' => [
+      ['project_name' => ['', '  Project  ', NULL]],
+      ['projects' => ['Project']],
     ];
-    yield 'short name already in long name' => [
-      [
-        'project_long_name' => 'Arctic Climate Predictions (ARCP)',
-        'project_short_name' => 'ARCP',
-      ],
-      ['projects' => [['name' => 'Arctic Climate Predictions (ARCP)', 'short_name' => '']]],
-    ];
-    yield 'array wrapped and whitespace normalized' => [
-      [
-        'project_long_name' => [' Arctic  Climate '],
-        'project_short_name' => [' ACP '],
-      ],
-      ['projects' => [['name' => 'Arctic Climate', 'short_name' => 'ACP']]],
-    ];
-    yield 'multivalued fields stay paired' => [
-      [
-        'project_long_name' => [
-          'Spatiotemporal variability in mortality and growth of fish larvae and zooplankton in the Lofoten-Barents Sea ecosystem',
-          'The Nansen Legacy',
-        ],
-        'project_name' => ['SVIM', 'NLEG'],
-        'project_short_name' => ['SVIM', 'NLEG'],
-      ],
-      [
-        'projects' => [
-          [
-            'name' => 'Spatiotemporal variability in mortality and growth of fish larvae and zooplankton in the Lofoten-Barents Sea ecosystem',
-            'short_name' => 'SVIM',
-          ],
-          ['name' => 'The Nansen Legacy', 'short_name' => 'NLEG'],
-        ],
-      ],
-    ];
-    yield 'empty values preserve field alignment' => [
-      [
-        'project_long_name' => ['First project', '', 'Third project'],
-        'project_name' => ['F1', 'Second project', 'T3'],
-        'project_short_name' => ['F1', 'S2', 'T3'],
-      ],
-      [
-        'projects' => [
-          ['name' => 'First project', 'short_name' => 'F1'],
-          ['name' => 'Second project', 'short_name' => 'S2'],
-          ['name' => 'Third project', 'short_name' => 'T3'],
-        ],
-      ],
+    yield 'other fields without project_name' => [
+      ['project_long_name' => 'Long name', 'project_short_name' => 'Short name'],
+      NULL,
     ];
     yield 'absent' => [[], NULL];
     yield 'empty fields' => [
