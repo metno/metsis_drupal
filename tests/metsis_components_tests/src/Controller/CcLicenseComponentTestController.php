@@ -22,18 +22,18 @@ final class CcLicenseComponentTestController extends ControllerBase {
     foreach ($license_icons as $cc => $info) {
       $rows[] = [
         $cc,
-       [
-         'data' => [
-           '#type' => 'component',
-           '#component' => 'metsis_drupal:cc_license',
-           '#props' => [
-             'license_id' => $cc,
-             'license_url' => $info['license_uri'],
-             'icon_id' => $info['icon_id'],
-             'icon_alt_text' => $info['icon_alt_text'],
-           ],
-         ],
-       ],
+        [
+          'data' => [
+            '#type' => 'component',
+            '#component' => 'metsis_drupal:cc_license',
+            '#props' => [
+              'license_id' => $cc,
+              'license_url' => $info['license_uri'],
+              'icon_id' => $info['icon_id'],
+              'icon_alt_text' => $info['icon_alt_text'],
+            ],
+          ],
+        ],
       ];
     }
     $build = [

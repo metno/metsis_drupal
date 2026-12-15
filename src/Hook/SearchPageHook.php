@@ -71,47 +71,47 @@ class SearchPageHook {
 
       // Add a canonical URL.
       $attachments['#attached']['html_head'][] = [
-      [
-        '#tag' => 'link',
-        '#attributes' => [
-          'rel' => 'canonical',
-          'href' => $base_url . '/metsis/search',
+        [
+          '#tag' => 'link',
+          '#attributes' => [
+            'rel' => 'canonical',
+            'href' => $base_url . '/metsis/search',
+          ],
         ],
-      ],
         'canonical',
       ];
 
       // Add the meta robots tag to prevent indexing.
       $attachments['#attached']['html_head'][] = [
-      [
-        '#tag' => 'meta',
-        '#attributes' => [
-          'name' => 'robots',
-          'content' => 'index, nofollow',
+        [
+          '#tag' => 'meta',
+          '#attributes' => [
+            'name' => 'robots',
+            'content' => 'index, nofollow',
+          ],
         ],
-      ],
         'meta_robots',
       ];
 
       // Optionally, add a meta description.
       $attachments['#attached']['html_head'][] = [
-      [
-        '#tag' => 'meta',
-        '#attributes' => [
-          'name' => 'description',
-          'content' => $meta_description,
+        [
+          '#tag' => 'meta',
+          '#attributes' => [
+            'name' => 'description',
+            'content' => $meta_description,
+          ],
         ],
-      ],
         'meta_description',
       ];
       $attachments['#attached']['html_head'][] = [
-      [
-        '#tag' => 'meta',
-        '#attributes' => [
-          'name' => 'referrer',
-          'content' => 'strict-origin-when-cross-origin',
+        [
+          '#tag' => 'meta',
+          '#attributes' => [
+            'name' => 'referrer',
+            'content' => 'strict-origin-when-cross-origin',
+          ],
         ],
-      ],
         'referrer',
       ];
 
