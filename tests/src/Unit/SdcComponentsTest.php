@@ -332,35 +332,30 @@ final class SdcComponentsTest extends UnitTestCase {
    */
   public function testProjectRendering(): void {
     $html = $this->renderComponent('project', [
-      'projects' => [[
-        'name' => 'Project <script>alert(1)</script>',
-        'short_name' => 'ARCP & Co',
-      ],
-      ],
+      'projects' => ['Project <script>alert(1)</script> & Co'],
     ]);
     $this->assertStringContainsString('Project &lt;script&gt;', $html);
     $this->assertStringNotContainsString('<script>', $html);
-    $this->assertStringContainsString('ARCP &amp; Co', $html);
+    $this->assertStringContainsString('&amp; Co', $html);
     $this->assertStringNotContainsString('<a ', $html);
+    $this->assertStringNotContainsString('<ul', $html);
     $this->assertSame('', trim($this->renderComponent('project', ['projects' => []])));
   }
 
   /**
-   * Tests multiple projects render as a list with short names paired per item.
+   * Tests multiple project names render as list items.
    */
   public function testMultipleProjectsRenderAsList(): void {
     $html = $this->renderComponent('project', [
       'projects' => [
-        ['name' => 'First project', 'short_name' => 'F1'],
-        ['name' => 'Second project', 'short_name' => 'S2'],
+        'First project',
+        'Second project',
       ],
     ]);
     $this->assertStringContainsString('<ul', $html);
     $this->assertSame(2, substr_count($html, '<li>'));
     $this->assertStringContainsString('First project', $html);
-    $this->assertStringContainsString('F1', $html);
     $this->assertStringContainsString('Second project', $html);
-    $this->assertStringContainsString('S2', $html);
   }
 
   /**
@@ -378,7 +373,8 @@ final class SdcComponentsTest extends UnitTestCase {
             'title' => 'Project',
             'value' => [
               'projects' => [
-                ['name' => 'Arctic Climate Predictions', 'short_name' => 'ARCP'],
+                'Arctic Climate Predictions',
+                'The Nansen Legacy',
               ],
             ],
           ],
@@ -386,7 +382,8 @@ final class SdcComponentsTest extends UnitTestCase {
       ]);
       $this->assertMatchesRegularExpression('/<h2[^>]*>\s*Project\s*<\/h2>/', $html, $template);
       $this->assertStringContainsString('Arctic Climate Predictions', $html, $template);
-      $this->assertStringContainsString('metsis-project__short-name">ARCP</span>', $html, $template);
+      $this->assertStringContainsString('The Nansen Legacy', $html, $template);
+      $this->assertSame(2, substr_count($html, '<li>'), $template);
       $this->assertStringNotContainsString('<a ', $html, $template);
     }
   }

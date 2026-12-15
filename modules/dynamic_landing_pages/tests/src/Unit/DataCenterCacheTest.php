@@ -58,6 +58,7 @@ final class DataCenterCacheTest extends UnitTestCase {
       'data_center_url' => 'https://met.no',
       'project_long_name' => 'Arctic Climate Predictions',
       'project_short_name' => 'ARCP',
+      'project_name' => ['First project', 'Second project'],
     ];
     if ($document_id !== NULL) {
       $document['id'] = $document_id;
@@ -91,7 +92,7 @@ final class DataCenterCacheTest extends UnitTestCase {
     $loader = new SolrDocumentLoader(new SolrQueryFactory($provider), $provider);
 
     $cache = new MemoryBackend($this->createMock(TimeInterface::class));
-    $cache->set('dataset:no.met.adc:example', [
+    $cache->set('dataset:v5:no.met.adc:example', [
       'sections' => [],
       'solr_timestamp' => $document['timestamp'],
       'solr_last_update' => $document['last_metadata_updated_date'],
@@ -133,7 +134,7 @@ final class DataCenterCacheTest extends UnitTestCase {
     self::assertSame('data_center', $first['#sections'][0]['field']);
     self::assertSame('METNO', $first['#sections'][0]['value']['short_name']);
     self::assertSame('project', $first['#sections'][1]['field']);
-    self::assertSame('ARCP', $first['#sections'][1]['value']['projects'][0]['short_name']);
+    self::assertSame(['First project', 'Second project'], $first['#sections'][1]['value']['projects']);
     foreach ([$first, $second] as $page) {
       if ($is_parent && $document_id !== NULL) {
         $button = $page['#parent_child']['catalog_button'];
@@ -145,7 +146,7 @@ final class DataCenterCacheTest extends UnitTestCase {
         self::assertArrayNotHasKey('catalog_button', $page['#parent_child']);
       }
     }
-    $cached = $cache->get('dataset:v5:no.met.adc:example');
+    $cached = $cache->get('dataset:v6:no.met.adc:example');
     self::assertNotFalse($cached);
     self::assertSame($first['#sections'], $cached->data['sections']);
     self::assertArrayNotHasKey('catalog_button', $cached->data['parent_child']);

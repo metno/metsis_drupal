@@ -569,6 +569,8 @@ slots: { content: { title: Content } }
 
 **Commands**: `ddev drush sdc:list`, `ddev drush pm:enable sdc`
 
+**Validate**: `drush sdcv metsis_drupal`, will validate all SDCs for this module, given that the sdc_devel contrib module are available.
+
 ### Troubleshooting
 
 ```bash
@@ -978,6 +980,14 @@ Run `date` first. Add new entries at top. Include file paths, module names, conf
 
 ```
 [Add entries here - newest first]
+
+2026-12-15 | PROBLEM/SOLUTION: Rendered Project sections solely from project_name
+           | FILES: src/Service/MetadataDocumentNormalizer.php, components/project, modules/dynamic_landing_pages/src/Controller/DynamicLandingPagesController.php, tests/src/Unit/{MetadataDocumentNormalizerTest,SdcComponentsTest}.php, modules/dynamic_landing_pages/tests/src/Unit/DataCenterCacheTest.php, README.md, docs/metadata.md, DISCUSSIONS_LOG.md
+           | NOTE: Solr long and short fields cannot reliably be paired; one name is plain text and multiple names use bullets. Landing-page cache keys use v6.
+
+2026-12-15 | PROBLEM/SOLUTION: Varied Bokeh plot cache entries by dataset URL and feature type
+           | FILES: src/Controller/BokehPlotController.php, tests/src/Kernel/BokehPlotCacheTest.php, README.md, docs/maps.md, DISCUSSIONS_LOG.md
+           | NOTE: Successful plots reuse matching query variants and invalidate with METSIS settings; errors disable render and page caching. Isolated HTTP-client tests do not require the external plot API; rebuild caches on deployment.
 
 2026-12-10 | PROBLEM/SOLUTION: Fixed CI fatal from incompatible Search API autocomplete releases
            | FILES: composer.json, patches/contrib/search_api_solr, .github/workflows/quality.yml, tests/src/Unit/SolrAutocompleteCompatibilityTest.php, README.md, docs/{installation,development/README}.md, DISCUSSIONS_LOG.md
