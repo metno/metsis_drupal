@@ -24,8 +24,8 @@
     "vite-prerender-plugin": "^0.5.15"
   },
   "overrides": {
-  "vite-prerender-plugin": {
-    "node-html-parser": "9.0.22"
+    "vite-prerender-plugin": {
+      "node-html-parser": "9.0.22"
+    }
   }
-}
 }
