@@ -43,7 +43,7 @@ filters:
     status: false
     weight: -47
     settings:
-      allowed_html: "<a href hreflang> <em> <strong> <cite> <blockquote cite> <code> <ul type> <ol start type='1 A I'> <li> <dl> <dt> <dd> <h2 id='jump-*'> <h3 id> <h4 id> <h5 id> <h6 id> <detail> <tr> <td> <q>"
+      allowed_html: "<a href hreflang> <blockquote cite> <cite> <code> <dd> <detail> <dl> <dt> <em> <h2 id='jump-*'> <h3 id> <h4 id> <h5 id> <h6 id> <li> <ol start type='1 A I'> <q> <strong> <td> <tr> <ul type>"
       filter_html_help: false
       filter_html_nofollow: true
   filter_html_escape:

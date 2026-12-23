@@ -8,14 +8,15 @@
 declare(strict_types=1);
 
 use Drupal\metsis_drupal\MetsisConstants;
+use Drupal\Core\Extension\ModuleWeight;
 
 /**
  * Implements hook_install().
  */
 function metsis_drupal_install(): void {
-  module_set_weight('metsis_drupal', 1);
-  user_role_grant_permissions('anonymous', ['access metsis metadata export']);
-  user_role_grant_permissions('authenticated', ['access metsis metadata export']);
+  \Drupal::service(ModuleWeight::class)->set('metsis_drupal', 1);
+  \Drupal\user\Entity\Role::load('anonymous')->grantPermissions(['access metsis metadata export']);
+  \Drupal\user\Entity\Role::load('authenticated')->grantPermissions(['access metsis metadata export']);
   metsis_drupal_update_11003();
 }
 
