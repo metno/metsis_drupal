@@ -16,7 +16,16 @@
     "extends": "preact"
   },
   "devDependencies": {
-    "@preact/preset-vite": "^2.10.5",
-    "vite": "^8.0.10"
+    "@preact/preset-vite": "^2.10.6",
+    "@prefresh/vite": "^4.0.2",
+    "css-select": "^7.0.0",
+    "node-html-parser": "^9.0.22",
+    "vite": "^8.4.4",
+    "vite-prerender-plugin": "^0.5.15"
+  },
+  "overrides": {
+    "vite-prerender-plugin": {
+      "node-html-parser": "9.0.22"
+    }
   }
 }
