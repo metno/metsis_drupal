@@ -131,6 +131,9 @@ views.row.metsis_search_row:
       type: boolean
       label: 'Show Operations'
       description: 'Whether to show operations for each row.'
+    show_related_collection:
+      type: boolean
+      label: 'Show related collection'
     style:
       type: string
       label: 'Style'

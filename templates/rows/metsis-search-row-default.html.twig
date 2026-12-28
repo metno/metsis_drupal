@@ -31,7 +31,7 @@
 			{{ fields.title }}
 		{% endif %}
 	</div>
-  {% if fields.parent_metadata %}
+  {% if options.show_related_collection|default(false) and fields.parent_metadata %}
     <div class="metsis-parent-metadata">
       {{ 'Related collection'|t }}:
       {{ fields.parent_metadata.title }}

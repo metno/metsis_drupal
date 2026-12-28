@@ -351,7 +351,7 @@
     ]
   },
   "metsis-map-app/src/components/WMSLayerManager.jsx": {
-    "file": "assets/WMSLayerManager-BYEWYmQ8.js",
+    "file": "assets/WMSLayerManager-IHfvik6F.js",
     "name": "WMSLayerManager",
     "src": "metsis-map-app/src/components/WMSLayerManager.jsx",
     "isDynamicEntry": true,
@@ -362,7 +362,7 @@
     ]
   },
   "metsis-map-app/src/index.jsx": {
-    "file": "assets/metsisMapApp-DKoMPmx8.js",
+    "file": "assets/metsisMapApp-BXu6MhLL.js",
     "name": "metsisMapApp",
     "src": "metsis-map-app/src/index.jsx",
     "isEntry": true,
@@ -394,7 +394,7 @@
       "metsis-map-app/src/components/WMSLayerManager.jsx"
     ],
     "css": [
-      "assets/metsisMapApp-BxNyCkBG.css",
+      "assets/metsisMapApp--jq6PNeM.css",
       "assets/olCss-c_1sG1-7.css"
     ]
   },

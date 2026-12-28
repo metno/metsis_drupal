@@ -102,7 +102,7 @@ final class MetsisMapsTest extends WebDriverTestBase {
   }
 
   /**
-   * Tests readable export buttons and data-access links across themes.
+   * Tests readable export and data-access buttons across themes.
    */
   public function testRowPopoverContrast(): void {
     $this->container->get('state')->set('metsis_map_test.row_popovers', TRUE);
@@ -111,6 +111,12 @@ final class MetsisMapsTest extends WebDriverTestBase {
       $this->config('system.theme')->set('default', $theme)->save();
       $this->drupalPlaceBlock('system_main_block');
       $this->drupalGet('metsis/search');
+      $panels = $this->getSession()->getPage()->findAll('css', '.metsis-data-access-popover');
+      self::assertNotEmpty($panels);
+      foreach ($panels as $panel) {
+        self::assertCount(0, $panel->findAll('css', 'a'));
+        self::assertCount(2, $panel->findAll('css', 'input[type="button"][data-hx-get]'));
+      }
       foreach ([1440, 390] as $width) {
         $this->getSession()->resizeWindow($width, 1000);
         foreach (['export', 'data-access'] as $type) {

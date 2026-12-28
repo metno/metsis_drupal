@@ -14,6 +14,8 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\metsis_drupal\Service\DatasetVisualisationBuilder;
 use Drupal\metsis_drupal\Service\MetadataExportService;
 use Drupal\metsis_drupal\Service\ResultRowRenderer;
+use Drupal\metsis_drupal\Utility\DataAccess;
+use Drupal\metsis_drupal\Utility\MetsisSolrUtilities;
 use Drupal\nbs_extensions\Service\NetCDFOnDemandButtonBuilder;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -131,6 +133,7 @@ class MetsisSearchRow extends SearchApiRow implements ContainerFactoryPluginInte
   protected function defineOptions() {
     $options = parent::defineOptions();
     $options['show_operations'] = ['default' => TRUE];
+    $options['show_related_collection'] = ['default' => FALSE];
     $options['component_icon_width'] = ['default' => 88];
     $options['doi_show_identifier'] = ['default' => FALSE];
     $options['doi_icon_size'] = ['default' => 24];
@@ -156,6 +159,13 @@ class MetsisSearchRow extends SearchApiRow implements ContainerFactoryPluginInte
       '#title' => $this->t('Render operation links'),
       '#default_value' => $this->options['show_operations'],
       '#description' => $this->t('If enabled, the row will receive operation links (view/edit) when available.'),
+    ];
+
+    $form['show_related_collection'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Show related collection'),
+      '#default_value' => !empty($this->options['show_related_collection']),
+      '#description' => $this->t('Show the parent collection title and identifier in the default row when available.'),
     ];
 
     $form['style'] = [
@@ -718,8 +728,9 @@ class MetsisSearchRow extends SearchApiRow implements ContainerFactoryPluginInte
    *   The row ID.
    */
   private function buildDataAccessOptions(array &$operations, array $solr_doc, string $row_id): void {
-    $rows = $this->extractDataAccessRows($solr_doc['data_access_json'] ?? []);
-    if ($rows === []) {
+    $id = (string) ($solr_doc['id'] ?? '');
+    $rows = DataAccess::rows($solr_doc['data_access_json'] ?? []);
+    if ($rows === [] || !MetsisSolrUtilities::isValidIdentifier($id)) {
       return;
     }
 
@@ -729,15 +740,15 @@ class MetsisSearchRow extends SearchApiRow implements ContainerFactoryPluginInte
 
     $items = [];
     foreach ($rows as $row_index => $entry) {
-      $type = trim((string) ($entry['type'] ?? ''));
+      $type = is_string($entry['type'] ?? NULL) ? trim($entry['type']) : '';
       $description = trim((string) ($entry['description'] ?? ''));
-      $resource = $this->normalizeUri($entry['resource'] ?? '');
+      $resource = DataAccess::resource($entry['resource'] ?? '');
       if ($type === '' || $resource === '') {
         continue;
       }
 
       $normalized_type = strtolower($type);
-      $url = $resource;
+      $url = DataAccess::destination($type, $resource);
       $target_blank = TRUE;
       $label = $this->t('Download data (@type)', ['@type' => $type]);
       $attributes = [
@@ -766,30 +777,28 @@ class MetsisSearchRow extends SearchApiRow implements ContainerFactoryPluginInte
           ? $this->t('Direct HTTP download (@file_type, SAFE)', ['@file_type' => $file_type])
           : $this->t('Direct HTTP download (@file_type)', ['@file_type' => $file_type]);
         $target_blank = FALSE;
-        $attributes['download'] = TRUE;
       }
       elseif ($normalized_type === 'opendap') {
-        $url = $this->normalizeOpendapLandingPageUrl($resource);
         $label = $this->t('OPeNDAP access');
       }
       elseif ($normalized_type === 'ogc wms') {
-        $url = $this->normalizeOgcWmsCapabilitiesUrl($resource);
         $label = $this->t('OGC WMS capabilities');
       }
 
-      if ($description !== '') {
+      if ($description !== '' && !str_contains($description, $resource) && !str_contains($description, $url)) {
         $attributes['title'] = $description;
       }
 
       if ($target_blank) {
         $label = $this->t('@label (opens in a new tab)', ['@label' => $label]);
-        $attributes['target'] = '_blank';
+        $attributes['data-metsis-new-tab'] = 'true';
       }
 
       $items[] = [
         'item_key' => 'item_' . $row_index,
         'title' => $label,
-        'url' => $url,
+        'index' => $row_index,
+        'fingerprint' => hash('sha256', $url),
         'attributes' => $attributes,
       ];
     }
@@ -820,17 +829,27 @@ class MetsisSearchRow extends SearchApiRow implements ContainerFactoryPluginInte
         'style' => 'position-anchor: ' . $anchor_name . ';',
         'data-nosnippet' => 'true',
       ],
+      '#attached' => [
+        'library' => ['metsis_drupal/metsis_data_access'],
+      ],
     ];
 
     foreach ($items as $item) {
-      $link_attributes = $item['attributes'];
-      $link_attributes['class'][] = 'button';
-      $link = [
-        '#type' => 'link',
-        '#title' => $item['title'],
-        '#url' => Url::fromUri($item['url']),
-        '#attributes' => $link_attributes,
+      $button = [
+        '#type' => 'button',
+        '#submit_button' => FALSE,
+        '#value' => $item['title'],
+        '#attributes' => $item['attributes'] + ['type' => 'button'],
       ];
+      (new Htmx())
+        ->get(Url::fromRoute('metsis_drupal.data_access_htmx_redirect', [
+          'id' => $id,
+          'index' => $item['index'],
+          'fingerprint' => $item['fingerprint'],
+        ]))
+        ->swap('none')
+        ->onlyMainContent()
+        ->applyTo($button);
 
       $operations['data_access_popover'][$item['item_key']] = [
         '#prefix' => '<div class="metsis-data-access-button">',
@@ -843,44 +862,10 @@ class MetsisSearchRow extends SearchApiRow implements ContainerFactoryPluginInte
           'icon_id' => 'download',
         ],
         '#slots' => [
-          'button' => $link,
+          'button' => $button,
         ],
       ];
     }
-  }
-
-  /**
-   * Extract data access rows from Solr document value.
-   *
-   * @param mixed $value
-   *   Solr data_access_json value.
-   *
-   * @return array<int, array<string, mixed>>
-   *   Data access rows.
-   */
-  private function extractDataAccessRows(mixed $value): array {
-    if (!is_array($value) || $value === []) {
-      return [];
-    }
-
-    if (!array_is_list($value)) {
-      return [];
-    }
-
-    $first = reset($value);
-    if (is_array($first) && array_is_list($first)) {
-      $value = $first;
-    }
-
-    $rows = [];
-    foreach ($value as $entry) {
-      if (!is_array($entry)) {
-        continue;
-      }
-      $rows[] = $entry;
-    }
-
-    return $rows;
   }
 
   /**
@@ -927,114 +912,6 @@ class MetsisSearchRow extends SearchApiRow implements ContainerFactoryPluginInte
       $sanitized = 'id-' . substr(md5($value), 0, 8);
     }
     return $sanitized;
-  }
-
-  /**
-   * Normalize URI values and keep only valid absolute URLs.
-   *
-   * @param mixed $value
-   *   URI value.
-   *
-   * @return string
-   *   Valid URL or empty string.
-   */
-  private function normalizeUri(mixed $value): string {
-    if (is_array($value)) {
-      foreach ($value as $item) {
-        $uri = $this->normalizeUri($item);
-        if ($uri !== '') {
-          return $uri;
-        }
-      }
-      return '';
-    }
-
-    if (!is_scalar($value)) {
-      return '';
-    }
-
-    $uri = trim((string) $value);
-    if ($uri === '') {
-      return '';
-    }
-
-    return filter_var($uri, FILTER_VALIDATE_URL) ? $uri : '';
-  }
-
-  /**
-   * Convert OPeNDAP endpoint URL to THREDDS landing page URL.
-   *
-   * @param string $resource
-   *   Resource URL.
-   *
-   * @return string
-   *   Landing page URL with .html suffix.
-   */
-  private function normalizeOpendapLandingPageUrl(string $resource): string {
-    if (preg_match('/\.html?(?:[?#]|$)/i', $resource) === 1) {
-      return $resource;
-    }
-
-    if (preg_match('/^([^?#]+)([?#].*)?$/', $resource, $matches) !== 1) {
-      return $resource;
-    }
-
-    $base = $matches[1];
-    $suffix = $matches[2] ?? '';
-    return $base . '.html' . $suffix;
-  }
-
-  /**
-   * Normalize OGC WMS endpoint URL to include GetCapabilities params.
-   *
-   * @param string $resource
-   *   Resource URL.
-   *
-   * @return string
-   *   WMS URL with service/request query params.
-   */
-  private function normalizeOgcWmsCapabilitiesUrl(string $resource): string {
-    $parts = parse_url($resource);
-    if (!is_array($parts)) {
-      return $resource;
-    }
-
-    $query = [];
-    if (!empty($parts['query']) && is_string($parts['query'])) {
-      parse_str($parts['query'], $query);
-    }
-
-    $query['service'] = 'WMS';
-    $query['request'] = 'GetCapabilities';
-
-    $rebuilt = '';
-    if (!empty($parts['scheme'])) {
-      $rebuilt .= $parts['scheme'] . '://';
-    }
-    if (!empty($parts['user'])) {
-      $rebuilt .= $parts['user'];
-      if (!empty($parts['pass'])) {
-        $rebuilt .= ':' . $parts['pass'];
-      }
-      $rebuilt .= '@';
-    }
-    if (!empty($parts['host'])) {
-      $rebuilt .= $parts['host'];
-    }
-    if (!empty($parts['port'])) {
-      $rebuilt .= ':' . $parts['port'];
-    }
-    if (!empty($parts['path'])) {
-      $rebuilt .= $parts['path'];
-    }
-
-    $rebuilt .= '?' . http_build_query($query);
-
-    if (!empty($parts['fragment'])) {
-      $rebuilt .= '#' . $parts['fragment'];
-    }
-
-    return $rebuilt;
   }
 
   /**

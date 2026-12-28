@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import TileLayer from "ol/layer/WebGLTile.js";
 import TileWMS from "ol/source/TileWMS.js";
 import WMSCapabilities from "ol/format/WMSCapabilities.js";
+import WMSOpacityControl from "@components/WMSOpacityControl.jsx";
 import {
   buildBlacklistedLayerSet,
   selectInitialLayer,
@@ -23,6 +24,9 @@ const WMSResourcesOverlayControl = ({
   const [failures, setFailures] = useState([]);
   const [sharedNames, setSharedNames] = useState([]);
   const [selectedName, setSelectedName] = useState("");
+  const [opacity, setOpacity] = useState(0.7);
+  const opacityRef = useRef(opacity);
+  opacityRef.current = opacity;
   const overlayLayersRef = useRef([]);
   const blacklistedLayers = useMemo(
     () => buildBlacklistedLayerSet(wmsConfig?.blacklistedLayers),
@@ -84,7 +88,7 @@ const WMSResourcesOverlayControl = ({
                   LAYERS: initialName || resource.layerName,
                 },
               }),
-              opacity: 1,
+              opacity: opacityRef.current,
               zIndex: 30,
             });
             mapInstance.addLayer(layer);
@@ -116,6 +120,10 @@ const WMSResourcesOverlayControl = ({
   }, [mapInstance, isActive, wmsResources, blacklistedLayers, preferredLayers]);
 
   useEffect(() => {
+    overlayLayersRef.current.forEach((layer) => layer.setOpacity(opacity));
+  }, [opacity]);
+
+  useEffect(() => {
     if (!wmsResources.length) setIsActive(false);
   }, [wmsResources.length]);
 
@@ -136,6 +144,9 @@ const WMSResourcesOverlayControl = ({
       </button>
       {isActive && loading && (
         <p role="status">{Drupal.t("Loading WMS capabilities…")}</p>
+      )}
+      {isActive && (
+        <WMSOpacityControl opacity={opacity} onChange={setOpacity} />
       )}
       {isActive && !loading && sharedNames.length > 0 && (
         <label>

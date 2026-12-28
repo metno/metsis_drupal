@@ -122,3 +122,31 @@ function metsis_drupal_update_11003(): void {
     $config->set('display_extenders', $extenders)->save();
   }
 }
+
+/**
+ * Disables related collections in existing METSIS result rows by default.
+ */
+function metsis_drupal_update_11004(): void {
+  $config_factory = \Drupal::configFactory();
+  $changed_ids = [];
+  foreach ($config_factory->listAll('views.view.') as $name) {
+    $config = $config_factory->getEditable($name);
+    $displays = $config->get('display') ?? [];
+    $changed = FALSE;
+    foreach ($displays as &$display) {
+      $row = $display['display_options']['row'] ?? [];
+      if (($row['type'] ?? '') === 'metsis_search_row' && !array_key_exists('show_related_collection', $row['options'] ?? [])) {
+        $display['display_options']['row']['options']['show_related_collection'] = FALSE;
+        $changed = TRUE;
+      }
+    }
+    unset($display);
+    if ($changed) {
+      $config->set('display', $displays)->save();
+      $changed_ids[] = substr($name, strlen('views.view.'));
+    }
+  }
+  if ($changed_ids !== []) {
+    \Drupal::entityTypeManager()->getStorage('view')->resetCache($changed_ids);
+  }
+}

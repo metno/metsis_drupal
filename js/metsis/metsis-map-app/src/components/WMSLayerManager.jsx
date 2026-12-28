@@ -16,6 +16,7 @@ import {
 } from "@utils/wmsLayerUtils";
 import { buildInitialDimParams } from "@utils/wmsDimensions";
 import WMSDimensionControls from "@components/WMSDimensionControls.jsx";
+import WMSOpacityControl from "@components/WMSOpacityControl.jsx";
 import WmsSpinner from "@components/WmsSpinner.jsx";
 
 function normalizeEndpoints(wmsConfig) {
@@ -62,6 +63,9 @@ const WMSLayerManager = ({
   const [capabilitiesError, setCapabilitiesError] = useState("");
   const lastFittedEndpointRef = useRef("");
   const wmsLayerRef = useRef(null);
+  const [opacity, setOpacity] = useState(0.7);
+  const opacityRef = useRef(opacity);
+  opacityRef.current = opacity;
   // Kept in sync with availableLayers state so effects can read it without
   // taking a dep on availableLayers (which would cause spurious layer recreation).
   const availableLayersRef = useRef([]);
@@ -249,6 +253,7 @@ const WMSLayerManager = ({
     }
 
     const layer = new TileLayer({
+      opacity: opacityRef.current,
       source: new TileWMS({
         url: activeEndpoint.serviceUrl,
         reprojectionErrorThreshold: 0.1,
@@ -273,6 +278,10 @@ const WMSLayerManager = ({
       mapInstance.removeLayer(layer);
     };
   }, [mapInstance, activeEndpoint, selectedLayer, selectedStyle, wmsVersion]);
+
+  useEffect(() => {
+    wmsLayerRef.current?.setOpacity(opacity);
+  }, [opacity]);
 
   // Apply dimension param changes (TIME, ELEVATION, DIM_*) to the active WMS
   // source without recreating the layer — OL handles a partial updateParams call.
@@ -492,6 +501,8 @@ const WMSLayerManager = ({
               ))}
             </select>
           </label>
+
+          <WMSOpacityControl opacity={opacity} onChange={setOpacity} />
 
           {selectedLayerDefinition?.styles?.length > 0 && (
             <label>
