@@ -1,5 +1,5 @@
 metsis_map:
-  version: 4.0.0
+  version: 4.0.1
   vite:
     enabled: true
     viteRoot: "/modules/custom/metsis_drupal/js/metsis"
@@ -73,7 +73,7 @@ metsis_search_exposed_form_block:
       css/metsis_search_exposed_form_block.css: {}
 
 metsis_default_row_layout:
-  version: 4.0.0
+  version: 4.0.1
   css:
     component:
       css/metsis_default_row_layout.css: {}
@@ -85,6 +85,15 @@ metsis_default_row_layout:
     - core/once
     - metsis_drupal/metsis_vocab_popover
     - metsis_drupal/metsis_visualisations
+
+metsis_data_access:
+  version: 4.0.0
+  js:
+    js/metsis-data-access.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/htmx
 
 metsis_visualisations:
   version: 4.0.0

@@ -83,10 +83,28 @@ flattened on submit.
 The thumbnail setting can optionally link thumbnails with a WMS resource to
 the WMS visualisation page; it is disabled by default.
 
+The row plugin's **Show related collection** option displays the parent
+collection title and identifier on default rows when available. It is off
+by default; enable it per display where needed. Run `drush updb` to add the
+disabled setting to existing METSIS row configurations, then export intentional
+configuration changes. Custom row templates can still access the parent
+metadata independently of this option.
+
 The default row's **Export metadata** and **Download data** popovers use paired
 `Canvas`/`CanvasText` system colors for their panel surface and text. Transparent
-export buttons and data-access links remain readable with d8w3css and Solo
-without changing their actions or the theme's trigger-button styling.
+export and data-access buttons remain readable with d8w3css and Solo.
+
+Download data options request a local HTMX endpoint using the dataset ID,
+resource index, and a destination fingerprint. The endpoint reloads the
+resource from Solr and returns an `HX-Redirect`; changed or missing resources
+are rejected. Direct HTTP resources retain the browser's download behavior, while
+OPeNDAP, WMS, and other service resources open in a new tab. Buttons indicate
+when a request is pending; browsers must allow pop-ups for new-tab resources.
+JavaScript and HTMX are required.
+
+This removes direct resource links from the result-row popover, not from
+metadata documents or landing pages. It is not access control, rate limiting,
+or protection against bots that execute JavaScript or request the endpoint.
 
 ### Geographic filter summaries
 

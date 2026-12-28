@@ -118,4 +118,54 @@ final class MetsisMapUpdateTest extends KernelTestBase {
     self::assertSame($displays, $storage->load('metsis_search')->get('display'));
   }
 
+  /**
+   * Tests every explicit METSIS row is migrated without altering other rows.
+   */
+  public function testRelatedCollectionUpdate(): void {
+    \Drupal::moduleHandler()->loadInclude('metsis_drupal', 'install');
+    $row = ['type' => 'metsis_search_row', 'options' => ['style' => 'default']];
+    $displays = [
+      'default' => [
+        'id' => 'default',
+        'display_plugin' => 'default',
+        'display_options' => ['row' => $row],
+      ],
+      'inherited' => [
+        'id' => 'inherited',
+        'display_plugin' => 'page',
+        'display_options' => [],
+      ],
+      'override' => [
+        'id' => 'override',
+        'display_plugin' => 'page',
+        'display_options' => ['defaults' => ['row' => FALSE], 'row' => $row],
+      ],
+      'enabled' => [
+        'id' => 'enabled',
+        'display_plugin' => 'page',
+        'display_options' => [
+          'row' => ['type' => 'metsis_search_row', 'options' => ['show_related_collection' => TRUE]],
+        ],
+      ],
+      'other' => [
+        'id' => 'other',
+        'display_plugin' => 'page',
+        'display_options' => ['row' => ['type' => 'fields', 'options' => []]],
+      ],
+    ];
+    foreach (['related_collection_test', 'another_view'] as $id) {
+      $this->config("views.view.$id")->set('id', $id)->set('display', $displays)->save();
+    }
+
+    metsis_drupal_update_11004();
+    $expected = $displays;
+    $expected['default']['display_options']['row']['options']['show_related_collection'] = FALSE;
+    $expected['override']['display_options']['row']['options']['show_related_collection'] = FALSE;
+    foreach (['related_collection_test', 'another_view'] as $id) {
+      self::assertEquals($expected, $this->config("views.view.$id")->get('display'));
+    }
+    metsis_drupal_update_11004();
+    self::assertEquals($expected, $this->config('views.view.related_collection_test')->get('display'));
+  }
+
 }

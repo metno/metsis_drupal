@@ -69,6 +69,10 @@ the same selectable layer-name set, irrespective of ordering. Selecting a
 layer updates all products. Failed capability requests disable the shared
 selector and display an error.
 
+Standalone WMS maps and the all-products overlay have an independent WMS
+opacity slider, from 0% (transparent) to 100% (opaque), defaulting to 70%.
+The all-products slider applies to every WMS overlay, not the base map.
+
 Search rows and dynamic landing pages can offer inline WMS and supported
 OPeNDAP feature visualisations. These HTMX fragments have independent mounts
 and do not replace the primary search map.
@@ -86,6 +90,24 @@ and Internal Page Cache. Rebuild Drupal caches after deploying this change
 to remove previously cached responses without query-parameter variation.
 
 ## 4. Regression coverage
+
+[`wmsOpacity.browser.jsx`](../js/metsis/metsis-map-app/tests/wmsOpacity.browser.jsx)
+checks both WMS controls against OpenLayers layers, including asynchronous
+loading, layer replacement, shared selection, and opacity boundaries. To run
+it in an isolated browser page, build the fixture from the module root:
+
+```bash
+node --input-type=module -e 'import { build } from "./js/metsis/node_modules/vite/dist/node/index.js"; import config from "./js/metsis/vite.config.js"; config.configFile = false; config.build.outDir = process.cwd() + "/js/metsis/opacity-verification-build"; config.build.emptyOutDir = false; config.build.lib = { entry: process.cwd() + "/js/metsis/metsis-map-app/tests/wmsOpacity.browser.jsx", formats: ["es"], fileName: () => "opacity-test.js" }; config.build.rollupOptions = {}; await build(config);'
+```
+
+In the browser console of an isolated Drupal page, run:
+
+```js
+await (await import("/modules/custom/metsis_drupal/js/metsis/opacity-verification-build/opacity-test.js")).testWmsOpacity();
+```
+
+The fixture temporarily replaces `window.fetch`; do not run it in a page being
+used for other work. Remove the verification build after testing.
 
 [`BokehPlotCacheTest.php`](../tests/src/Kernel/BokehPlotCacheTest.php) exercises
 HTMX rendering and Dynamic Page Cache for anonymous and authenticated users,

@@ -102,6 +102,19 @@ metsis_drupal.catalog_htmx_redirect:
   options:
     _htmx_route: true
 
+metsis_drupal.data_access_htmx_redirect:
+  path: "/metsis/data-access/htmx/{id}/{index}/{fingerprint}"
+  defaults:
+    _controller: '\Drupal\metsis_drupal\Controller\DataAccessController::htmxRedirect'
+    _title: "Data access redirect"
+  requirements:
+    _permission: "access content"
+    id: "[A-Za-z0-9_.:\\-\\s()]+"
+    index: "0|[1-9][0-9]*"
+    fingerprint: "[a-f0-9]{64}"
+  options:
+    _htmx_route: true
+
 metsis_drupal.wms:
   path: "/metsis/wms/{id}"
   defaults:

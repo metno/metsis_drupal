@@ -79,10 +79,15 @@ and collection actions. Sidebar filters and front-page exposed-form block
 columns support both Solo and d8w3css, including compact and mobile layouts.
 Row export/download popovers use paired system surface/text colors to keep
 transparent menu options readable in both themes.
+Download data options use HTMX buttons that resolve indexed resource URLs on
+request rather than exposing direct links in the result row. This is not access
+control or bot protection; resource URLs may also appear in metadata.
 
 Geographic [filter summaries](docs/search-and-views.md#geographic-filter-summaries)
 support `bbox` and `geospatial_bounds3d`, renamed exposed identifiers, and
 removal of map-only or manually entered coordinates.
+[WMS maps](docs/maps.md#3-wms-and-dataset-visualisation) provide an opacity
+slider for standalone layers and all-products overlays, defaulting to 70%.
 Map-only, coordinates-only, combined, and tabbed
 [bbox layouts](docs/maps.md#2-bounding-box-filter) share responsive sizing and
 keep the predicate and live map readout from displacing adjacent controls.
@@ -96,7 +101,8 @@ for configuration, bypass permissions, and caching implications.
 
 Result-row [component settings](docs/search-and-views.md#2-layout-and-templates)
 configure temporal extent notation/icon, DOI and icon sizes, and optionally
-link WMS thumbnails to their visualisation page. Metadata details
+link WMS thumbnails to their visualisation page. Related collections in default
+rows are opt-in per View display. Metadata details
 and landing pages fall back to the [license text](docs/metadata.md#license)
 when no license identifier exists. Result maps list overlapping feature titles
 on hover and open a [feature popup](docs/maps.md) with dataset details on click.

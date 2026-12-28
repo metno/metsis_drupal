@@ -73,6 +73,12 @@
   max-width: 100%;
 }
 
+.metsis-wms-opacity input {
+  width: 100%;
+  max-width: 16rem;
+  cursor: pointer;
+}
+
 .metsis-wms-resource-controls [role="status"] {
   width: 100%;
   overflow-wrap: anywhere;

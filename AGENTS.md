@@ -981,6 +981,22 @@ Run `date` first. Add new entries at top. Include file paths, module names, conf
 ```
 [Add entries here - newest first]
 
+2026-12-28 | TASK: Made related collections optional in default search result rows
+           | FILES: src/Plugin/views/row/MetsisSearchRow.php, templates/rows/metsis-search-row-default.html.twig, config, metsis_drupal.install, tests, README.md, docs/search-and-views.md, DISCUSSIONS_LOG.md
+           | NOTE: The per-display option defaults to off for new and existing Views; custom templates retain parent metadata.
+
+2026-12-28 | TASK: Added WMS opacity sliders to standalone and all-products maps
+           | FILES: js/metsis/metsis-map-app/src/components, js/metsis/metsis-map-app/src/styles/MapApp.css, docs/maps.md, README.md, DISCUSSIONS_LOG.md
+           | NOTE: Each map defaults to 70% opacity; all-products overlays share one slider without affecting base layers.
+
+2026-12-28 | PROBLEM/SOLUTION: Scoped data-access browser assertions to each rendered result-row popover
+           | FILES: tests/src/FunctionalJavascript/MetsisMapsTest.php
+           | NOTE: Multiple search View instances can render the two-option fixture more than once.
+
+2026-12-28 | TASK: Replaced result-row data-access links with HTMX redirect buttons
+           | FILES: src/Controller/DataAccessController.php, src/Utility/DataAccess.php, src/Plugin/views/row/MetsisSearchRow.php, js/metsis-data-access.js, metsis_drupal.{routing,libraries}.yml, tests/src/Unit, tests/js/metsis-data-access.test.js, README.md, docs/search-and-views.md
+           | NOTE: Resolves selected resources from Solr with a stale-selection fingerprint, keeps service resources in a new tab, and shows pending state. This obscures row links but does not prevent bot access.
+
 2026-12-15 | PROBLEM/SOLUTION: Rendered Project sections solely from project_name
            | FILES: src/Service/MetadataDocumentNormalizer.php, components/project, modules/dynamic_landing_pages/src/Controller/DynamicLandingPagesController.php, tests/src/Unit/{MetadataDocumentNormalizerTest,SdcComponentsTest}.php, modules/dynamic_landing_pages/tests/src/Unit/DataCenterCacheTest.php, README.md, docs/metadata.md, DISCUSSIONS_LOG.md
            | NOTE: Solr long and short fields cannot reliably be paired; one name is plain text and multiple names use bullets. Landing-page cache keys use v6.

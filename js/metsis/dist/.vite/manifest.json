@@ -1,249 +1,249 @@
 {
-  "_Attribution-DM-clzSt.js": {
-    "file": "assets/Attribution-DM-clzSt.js",
+  "_Attribution-DGnSriq_.js": {
+    "file": "assets/Attribution-DGnSriq_.js",
     "name": "Attribution",
     "imports": [
       "_rolldown-runtime-P3Pd_6ND.js",
-      "_Object-D9vq-H-y.js",
+      "_Object-CpHIu4cR.js",
       "_css-D5aI-hfo.js",
       "_dom-BhtnW40B.js"
     ]
   },
-  "_BaseVector-DqdOBBqE.js": {
-    "file": "assets/BaseVector-DqdOBBqE.js",
+  "_BaseVector-DKBdvYnx.js": {
+    "file": "assets/BaseVector-DKBdvYnx.js",
     "name": "BaseVector",
     "imports": [
       "_rbush-z4DLxwb9.js",
-      "_Event-BYXpdekH.js",
-      "_Object-D9vq-H-y.js",
-      "_Image-BDsaic2v.js",
+      "_Event-DWOKv5ei.js",
+      "_Object-CpHIu4cR.js",
+      "_Image-CoCPFFWs.js",
       "_dom-BhtnW40B.js",
       "_css-D5aI-hfo.js",
       "_asserts-CPKXtkkl.js"
     ]
   },
-  "_Collection-BmnvIKse.js": {
-    "file": "assets/Collection-BmnvIKse.js",
+  "_Collection-Vh3dm62O.js": {
+    "file": "assets/Collection-Vh3dm62O.js",
     "name": "Collection",
     "imports": [
-      "_Object-D9vq-H-y.js"
+      "_Object-CpHIu4cR.js"
     ]
   },
-  "_Event-BYXpdekH.js": {
-    "file": "assets/Event-BYXpdekH.js",
+  "_Event-DWOKv5ei.js": {
+    "file": "assets/Event-DWOKv5ei.js",
     "name": "Event",
     "imports": [
-      "_Object-D9vq-H-y.js",
+      "_Object-CpHIu4cR.js",
       "_dom-BhtnW40B.js",
       "_asserts-CPKXtkkl.js",
-      "_View-CEBAM510.js",
-      "_proj-C7ODxU8a.js",
-      "_Image-BDsaic2v.js"
+      "_View-Rkffuehz.js",
+      "_proj-gyuQdyoq.js",
+      "_Image-CoCPFFWs.js"
     ]
   },
-  "_Feature-CgwNiFzV.js": {
-    "file": "assets/Feature-CgwNiFzV.js",
+  "_Feature-ciulMm13.js": {
+    "file": "assets/Feature-ciulMm13.js",
     "name": "Feature",
     "imports": [
       "_rolldown-runtime-P3Pd_6ND.js",
-      "_Object-D9vq-H-y.js",
+      "_Object-CpHIu4cR.js",
       "_asserts-CPKXtkkl.js"
     ]
   },
-  "_GeometryCollection-P3GihURV.js": {
-    "file": "assets/GeometryCollection-P3GihURV.js",
+  "_GeometryCollection-Ck1Gdd73.js": {
+    "file": "assets/GeometryCollection-Ck1Gdd73.js",
     "name": "GeometryCollection",
     "imports": [
-      "_Object-D9vq-H-y.js",
-      "_proj-C7ODxU8a.js",
-      "_contains-Ip_IZizx.js",
-      "_orient-DQ3tUecJ.js",
-      "_Polygon-D5AZU67P.js",
-      "_intersectsextent-lPJ68i5X.js",
-      "_Vector-fcy050z4.js",
-      "_Vector-BeTMS08S.js"
+      "_Object-CpHIu4cR.js",
+      "_proj-gyuQdyoq.js",
+      "_contains-EAGo5ZhW.js",
+      "_orient-4pMxqjqM.js",
+      "_Polygon-FGgdkcsf.js",
+      "_intersectsextent-oRc8sTAV.js",
+      "_Vector-Bc8_j4hM.js",
+      "_Vector-C0fz7MEI.js"
     ]
   },
-  "_Image-BDsaic2v.js": {
-    "file": "assets/Image-BDsaic2v.js",
+  "_Image-CoCPFFWs.js": {
+    "file": "assets/Image-CoCPFFWs.js",
     "name": "Image",
     "imports": [
-      "_Object-D9vq-H-y.js",
+      "_Object-CpHIu4cR.js",
       "_dom-BhtnW40B.js"
     ]
   },
-  "_Layer-CiueW72L.js": {
-    "file": "assets/Layer-CiueW72L.js",
+  "_Layer-Bjiocixt.js": {
+    "file": "assets/Layer-Bjiocixt.js",
     "name": "Layer",
     "imports": [
-      "_Event-BYXpdekH.js",
-      "_Object-D9vq-H-y.js"
+      "_Event-DWOKv5ei.js",
+      "_Object-CpHIu4cR.js"
     ]
   },
-  "_Map-DC1fK4_B.js": {
-    "file": "assets/Map-DC1fK4_B.js",
+  "_Map-s0yT5PgO.js": {
+    "file": "assets/Map-s0yT5PgO.js",
     "name": "Map",
     "imports": [
       "_rolldown-runtime-P3Pd_6ND.js",
-      "_Collection-BmnvIKse.js",
-      "_Pointer-CtSRwly5.js",
-      "_Object-D9vq-H-y.js",
+      "_Collection-Vh3dm62O.js",
+      "_Pointer-CxjuRSXQ.js",
+      "_Object-CpHIu4cR.js",
       "_dom-BhtnW40B.js",
-      "_Attribution-DM-clzSt.js",
+      "_Attribution-DGnSriq_.js",
       "_TileState-CPdGQXEH.js",
       "_asserts-CPKXtkkl.js",
-      "_View-CEBAM510.js",
-      "_proj-C7ODxU8a.js",
-      "_defaults-1WiCwb8e.js",
+      "_View-Rkffuehz.js",
+      "_proj-gyuQdyoq.js",
+      "_defaults-TzfZRDbk.js",
       "_easing-D4cJ5hjH.js",
-      "_Polygon-D5AZU67P.js",
-      "_Event-BYXpdekH.js",
+      "_Polygon-FGgdkcsf.js",
+      "_Event-DWOKv5ei.js",
       "_css-D5aI-hfo.js",
-      "_BaseVector-DqdOBBqE.js",
-      "_contains-Ip_IZizx.js",
-      "_Image-BDsaic2v.js"
+      "_BaseVector-DKBdvYnx.js",
+      "_contains-EAGo5ZhW.js",
+      "_Image-CoCPFFWs.js"
     ]
   },
-  "_OSM-C3hvKwWC.js": {
-    "file": "assets/OSM-C3hvKwWC.js",
+  "_OSM-Uh9FNPs3.js": {
+    "file": "assets/OSM-Uh9FNPs3.js",
     "name": "OSM",
     "imports": [
       "_rolldown-runtime-P3Pd_6ND.js",
-      "_proj-C7ODxU8a.js",
-      "_Image-BDsaic2v.js",
-      "_tilecoord-B2N7xuol.js",
-      "_Object-D9vq-H-y.js",
+      "_proj-gyuQdyoq.js",
+      "_Image-CoCPFFWs.js",
+      "_tilecoord-BTBB_REV.js",
+      "_Object-CpHIu4cR.js",
       "_asserts-CPKXtkkl.js",
-      "_intersectsextent-lPJ68i5X.js",
+      "_intersectsextent-oRc8sTAV.js",
       "_TileState-CPdGQXEH.js",
       "_dom-BhtnW40B.js",
-      "_Source-mXaiMLDt.js"
+      "_Source-K7VMuh-6.js"
     ]
   },
-  "_Object-D9vq-H-y.js": {
-    "file": "assets/Object-D9vq-H-y.js",
+  "_Object-CpHIu4cR.js": {
+    "file": "assets/Object-CpHIu4cR.js",
     "name": "Object"
   },
-  "_Pointer-CtSRwly5.js": {
-    "file": "assets/Pointer-CtSRwly5.js",
+  "_Pointer-CxjuRSXQ.js": {
+    "file": "assets/Pointer-CxjuRSXQ.js",
     "name": "Pointer",
     "imports": [
-      "_Object-D9vq-H-y.js",
+      "_Object-CpHIu4cR.js",
       "_dom-BhtnW40B.js",
       "_easing-D4cJ5hjH.js"
     ]
   },
-  "_Polygon-D5AZU67P.js": {
-    "file": "assets/Polygon-D5AZU67P.js",
+  "_Polygon-FGgdkcsf.js": {
+    "file": "assets/Polygon-FGgdkcsf.js",
     "name": "Polygon",
     "imports": [
       "_rolldown-runtime-P3Pd_6ND.js",
-      "_Object-D9vq-H-y.js",
-      "_proj-C7ODxU8a.js",
-      "_contains-Ip_IZizx.js",
-      "_orient-DQ3tUecJ.js",
-      "_intersectsextent-lPJ68i5X.js"
+      "_Object-CpHIu4cR.js",
+      "_proj-gyuQdyoq.js",
+      "_contains-EAGo5ZhW.js",
+      "_orient-4pMxqjqM.js",
+      "_intersectsextent-oRc8sTAV.js"
     ]
   },
-  "_Source-mXaiMLDt.js": {
-    "file": "assets/Source-mXaiMLDt.js",
+  "_Source-K7VMuh-6.js": {
+    "file": "assets/Source-K7VMuh-6.js",
     "name": "Source",
     "imports": [
-      "_Object-D9vq-H-y.js",
-      "_proj-C7ODxU8a.js"
+      "_Object-CpHIu4cR.js",
+      "_proj-gyuQdyoq.js"
     ]
   },
   "_TileState-CPdGQXEH.js": {
     "file": "assets/TileState-CPdGQXEH.js",
     "name": "TileState"
   },
-  "_Vector-BeTMS08S.js": {
-    "file": "assets/Vector-BeTMS08S.js",
+  "_Vector-Bc8_j4hM.js": {
+    "file": "assets/Vector-Bc8_j4hM.js",
     "name": "Vector",
     "imports": [
       "_rolldown-runtime-P3Pd_6ND.js",
-      "_Collection-BmnvIKse.js",
-      "_Object-D9vq-H-y.js",
-      "_asserts-CPKXtkkl.js",
-      "_proj-C7ODxU8a.js",
-      "_orient-DQ3tUecJ.js",
-      "_contains-Ip_IZizx.js",
-      "_rbush-z4DLxwb9.js",
-      "_Source-mXaiMLDt.js"
-    ]
-  },
-  "_Vector-fcy050z4.js": {
-    "file": "assets/Vector-fcy050z4.js",
-    "name": "Vector",
-    "imports": [
-      "_rolldown-runtime-P3Pd_6ND.js",
-      "_View-CEBAM510.js",
-      "_Object-D9vq-H-y.js",
-      "_proj-C7ODxU8a.js",
+      "_View-Rkffuehz.js",
+      "_Object-CpHIu4cR.js",
+      "_proj-gyuQdyoq.js",
       "_dom-BhtnW40B.js",
-      "_Event-BYXpdekH.js",
-      "_BaseVector-DqdOBBqE.js",
-      "_Polygon-D5AZU67P.js",
-      "_orient-DQ3tUecJ.js",
-      "_contains-Ip_IZizx.js",
-      "_Layer-CiueW72L.js"
+      "_Event-DWOKv5ei.js",
+      "_BaseVector-DKBdvYnx.js",
+      "_Polygon-FGgdkcsf.js",
+      "_orient-4pMxqjqM.js",
+      "_contains-EAGo5ZhW.js",
+      "_Layer-Bjiocixt.js"
     ]
   },
-  "_View-CEBAM510.js": {
-    "file": "assets/View-CEBAM510.js",
+  "_Vector-C0fz7MEI.js": {
+    "file": "assets/Vector-C0fz7MEI.js",
+    "name": "Vector",
+    "imports": [
+      "_rolldown-runtime-P3Pd_6ND.js",
+      "_Collection-Vh3dm62O.js",
+      "_Object-CpHIu4cR.js",
+      "_asserts-CPKXtkkl.js",
+      "_proj-gyuQdyoq.js",
+      "_orient-4pMxqjqM.js",
+      "_contains-EAGo5ZhW.js",
+      "_rbush-z4DLxwb9.js",
+      "_Source-K7VMuh-6.js"
+    ]
+  },
+  "_View-Rkffuehz.js": {
+    "file": "assets/View-Rkffuehz.js",
     "name": "View",
     "imports": [
       "_rolldown-runtime-P3Pd_6ND.js",
-      "_Object-D9vq-H-y.js",
+      "_Object-CpHIu4cR.js",
       "_asserts-CPKXtkkl.js",
-      "_proj-C7ODxU8a.js",
+      "_proj-gyuQdyoq.js",
       "_easing-D4cJ5hjH.js",
-      "_Polygon-D5AZU67P.js"
+      "_Polygon-FGgdkcsf.js"
     ]
   },
-  "_WebGLTile-C8WB8-RK.js": {
-    "file": "assets/WebGLTile-C8WB8-RK.js",
+  "_WebGLTile-MPijr7ST.js": {
+    "file": "assets/WebGLTile-MPijr7ST.js",
     "name": "WebGLTile",
     "imports": [
       "_rolldown-runtime-P3Pd_6ND.js",
-      "_Event-BYXpdekH.js",
+      "_Event-DWOKv5ei.js",
       "_TileState-CPdGQXEH.js",
-      "_proj-C7ODxU8a.js",
-      "_Image-BDsaic2v.js",
-      "_contains-Ip_IZizx.js",
+      "_proj-gyuQdyoq.js",
+      "_Image-CoCPFFWs.js",
+      "_contains-EAGo5ZhW.js",
       "_dom-BhtnW40B.js",
       "_asserts-CPKXtkkl.js",
-      "_Object-D9vq-H-y.js",
-      "_tilecoord-B2N7xuol.js",
-      "_Layer-CiueW72L.js"
+      "_Object-CpHIu4cR.js",
+      "_tilecoord-BTBB_REV.js",
+      "_Layer-Bjiocixt.js"
     ]
   },
   "_asserts-CPKXtkkl.js": {
     "file": "assets/asserts-CPKXtkkl.js",
     "name": "asserts"
   },
-  "_contains-Ip_IZizx.js": {
-    "file": "assets/contains-Ip_IZizx.js",
+  "_contains-EAGo5ZhW.js": {
+    "file": "assets/contains-EAGo5ZhW.js",
     "name": "contains",
     "imports": [
       "_asserts-CPKXtkkl.js",
-      "_proj-C7ODxU8a.js"
+      "_proj-gyuQdyoq.js"
     ]
   },
   "_css-D5aI-hfo.js": {
     "file": "assets/css-D5aI-hfo.js",
     "name": "css"
   },
-  "_defaults-1WiCwb8e.js": {
-    "file": "assets/defaults-1WiCwb8e.js",
+  "_defaults-TzfZRDbk.js": {
+    "file": "assets/defaults-TzfZRDbk.js",
     "name": "defaults",
     "imports": [
       "_rolldown-runtime-P3Pd_6ND.js",
-      "_Collection-BmnvIKse.js",
-      "_Attribution-DM-clzSt.js",
+      "_Collection-Vh3dm62O.js",
+      "_Attribution-DGnSriq_.js",
       "_css-D5aI-hfo.js",
       "_easing-D4cJ5hjH.js",
-      "_Object-D9vq-H-y.js"
+      "_Object-CpHIu4cR.js"
     ]
   },
   "_dom-BhtnW40B.js": {
@@ -254,40 +254,40 @@
     "file": "assets/easing-D4cJ5hjH.js",
     "name": "easing"
   },
-  "_intersectsextent-lPJ68i5X.js": {
-    "file": "assets/intersectsextent-lPJ68i5X.js",
+  "_intersectsextent-oRc8sTAV.js": {
+    "file": "assets/intersectsextent-oRc8sTAV.js",
     "name": "intersectsextent",
     "imports": [
-      "_proj-C7ODxU8a.js",
-      "_contains-Ip_IZizx.js"
+      "_proj-gyuQdyoq.js",
+      "_contains-EAGo5ZhW.js"
     ]
   },
-  "_orient-DQ3tUecJ.js": {
-    "file": "assets/orient-DQ3tUecJ.js",
+  "_orient-4pMxqjqM.js": {
+    "file": "assets/orient-4pMxqjqM.js",
     "name": "orient",
     "imports": [
-      "_Object-D9vq-H-y.js",
-      "_proj-C7ODxU8a.js",
-      "_contains-Ip_IZizx.js"
+      "_Object-CpHIu4cR.js",
+      "_proj-gyuQdyoq.js",
+      "_contains-EAGo5ZhW.js"
     ]
   },
-  "_preact-OTrjnqGD.js": {
-    "file": "assets/preact-OTrjnqGD.js",
+  "_preact-BCArq0aE.js": {
+    "file": "assets/preact-BCArq0aE.js",
     "name": "preact"
   },
-  "_preload-helper-R788qrqa.js": {
-    "file": "assets/preload-helper-R788qrqa.js",
+  "_preload-helper-Tajvzt7p.js": {
+    "file": "assets/preload-helper-Tajvzt7p.js",
     "name": "preload-helper"
   },
-  "_proj-C7ODxU8a.js": {
-    "file": "assets/proj-C7ODxU8a.js",
+  "_proj-gyuQdyoq.js": {
+    "file": "assets/proj-gyuQdyoq.js",
     "name": "proj",
     "imports": [
       "_rolldown-runtime-P3Pd_6ND.js"
     ]
   },
-  "_proj4-CfYQ5nM1.js": {
-    "file": "assets/proj4-CfYQ5nM1.js",
+  "_proj4-Be2T35zp.js": {
+    "file": "assets/proj4-Be2T35zp.js",
     "name": "proj4"
   },
   "_rbush-z4DLxwb9.js": {
@@ -298,40 +298,40 @@
     "file": "assets/rolldown-runtime-P3Pd_6ND.js",
     "name": "rolldown-runtime"
   },
-  "_tilecoord-B2N7xuol.js": {
-    "file": "assets/tilecoord-B2N7xuol.js",
+  "_tilecoord-BTBB_REV.js": {
+    "file": "assets/tilecoord-BTBB_REV.js",
     "name": "tilecoord",
     "imports": [
-      "_Object-D9vq-H-y.js",
+      "_Object-CpHIu4cR.js",
       "_dom-BhtnW40B.js",
       "_TileState-CPdGQXEH.js",
-      "_proj-C7ODxU8a.js",
+      "_proj-gyuQdyoq.js",
       "_easing-D4cJ5hjH.js",
-      "_contains-Ip_IZizx.js",
-      "_Image-BDsaic2v.js"
+      "_contains-EAGo5ZhW.js",
+      "_Image-CoCPFFWs.js"
     ]
   },
   "bbox-map-filter/src/main.js": {
-    "file": "assets/bboxMapFilter-B5oBbv4G.js",
+    "file": "assets/bboxMapFilter-Ga_qLP7r.js",
     "name": "bboxMapFilter",
     "src": "bbox-map-filter/src/main.js",
     "isEntry": true,
     "imports": [
-      "_preload-helper-R788qrqa.js"
+      "_preload-helper-Tajvzt7p.js"
     ],
     "dynamicImports": [
-      "_Map-DC1fK4_B.js",
-      "_View-CEBAM510.js",
-      "_Feature-CgwNiFzV.js",
-      "_Polygon-D5AZU67P.js",
+      "_Map-s0yT5PgO.js",
+      "_View-Rkffuehz.js",
+      "_Feature-ciulMm13.js",
+      "_Polygon-FGgdkcsf.js",
       "node_modules/ol/interaction/Draw.js",
-      "_defaults-1WiCwb8e.js",
-      "_WebGLTile-C8WB8-RK.js",
-      "_OSM-C3hvKwWC.js",
-      "_Vector-fcy050z4.js",
-      "_Vector-BeTMS08S.js",
-      "_proj-C7ODxU8a.js",
-      "_Attribution-DM-clzSt.js"
+      "_defaults-TzfZRDbk.js",
+      "_WebGLTile-MPijr7ST.js",
+      "_OSM-Uh9FNPs3.js",
+      "_Vector-Bc8_j4hM.js",
+      "_Vector-C0fz7MEI.js",
+      "_proj-gyuQdyoq.js",
+      "_Attribution-DGnSriq_.js"
     ],
     "css": [
       "assets/bboxMapFilter-BVy0X1sI.css",
@@ -339,81 +339,81 @@
     ]
   },
   "metsis-map-app/src/components/BoundingBoxDrawer.jsx": {
-    "file": "assets/BoundingBoxDrawer-LpurAucL.js",
+    "file": "assets/BoundingBoxDrawer-DAUDbCCX.js",
     "name": "BoundingBoxDrawer",
     "src": "metsis-map-app/src/components/BoundingBoxDrawer.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_preact-OTrjnqGD.js",
+      "_preact-BCArq0aE.js",
       "node_modules/ol/interaction/Draw.js",
-      "_Vector-fcy050z4.js",
-      "_Vector-BeTMS08S.js"
+      "_Vector-Bc8_j4hM.js",
+      "_Vector-C0fz7MEI.js"
     ]
   },
   "metsis-map-app/src/components/WMSLayerManager.jsx": {
-    "file": "assets/WMSLayerManager-BYEWYmQ8.js",
+    "file": "assets/WMSLayerManager-BZ521AZQ.js",
     "name": "WMSLayerManager",
     "src": "metsis-map-app/src/components/WMSLayerManager.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_preact-OTrjnqGD.js",
-      "_WebGLTile-C8WB8-RK.js",
+      "_preact-BCArq0aE.js",
+      "_WebGLTile-MPijr7ST.js",
       "metsis-map-app/src/index.jsx"
     ]
   },
   "metsis-map-app/src/index.jsx": {
-    "file": "assets/metsisMapApp-DKoMPmx8.js",
+    "file": "assets/metsisMapApp-BpV6mKiZ.js",
     "name": "metsisMapApp",
     "src": "metsis-map-app/src/index.jsx",
     "isEntry": true,
     "imports": [
-      "_preact-OTrjnqGD.js",
-      "_Map-DC1fK4_B.js",
-      "_View-CEBAM510.js",
-      "_WebGLTile-C8WB8-RK.js",
-      "_OSM-C3hvKwWC.js",
+      "_preact-BCArq0aE.js",
+      "_Map-s0yT5PgO.js",
+      "_View-Rkffuehz.js",
+      "_WebGLTile-MPijr7ST.js",
+      "_OSM-Uh9FNPs3.js",
       "_css-D5aI-hfo.js",
-      "_proj-C7ODxU8a.js",
-      "_Attribution-DM-clzSt.js",
-      "_defaults-1WiCwb8e.js",
+      "_proj-gyuQdyoq.js",
+      "_Attribution-DGnSriq_.js",
+      "_defaults-TzfZRDbk.js",
       "_dom-BhtnW40B.js",
-      "_Object-D9vq-H-y.js",
-      "_Vector-fcy050z4.js",
-      "_Vector-BeTMS08S.js",
-      "_Polygon-D5AZU67P.js",
-      "_Feature-CgwNiFzV.js",
-      "_GeometryCollection-P3GihURV.js",
-      "_orient-DQ3tUecJ.js",
-      "_BaseVector-DqdOBBqE.js",
-      "_tilecoord-B2N7xuol.js",
-      "_preload-helper-R788qrqa.js",
-      "_proj4-CfYQ5nM1.js"
+      "_Object-CpHIu4cR.js",
+      "_Vector-Bc8_j4hM.js",
+      "_Vector-C0fz7MEI.js",
+      "_Polygon-FGgdkcsf.js",
+      "_Feature-ciulMm13.js",
+      "_GeometryCollection-Ck1Gdd73.js",
+      "_orient-4pMxqjqM.js",
+      "_BaseVector-DKBdvYnx.js",
+      "_tilecoord-BTBB_REV.js",
+      "_preload-helper-Tajvzt7p.js",
+      "_proj4-Be2T35zp.js"
     ],
     "dynamicImports": [
       "metsis-map-app/src/components/BoundingBoxDrawer.jsx",
       "metsis-map-app/src/components/WMSLayerManager.jsx"
     ],
     "css": [
-      "assets/metsisMapApp-BxNyCkBG.css",
+      "assets/metsisMapApp--jq6PNeM.css",
       "assets/olCss-c_1sG1-7.css"
     ]
   },
   "node_modules/ol/interaction/Draw.js": {
-    "file": "assets/Draw-PM8mJVOP.js",
+    "file": "assets/Draw-BgpWNlgQ.js",
     "name": "Draw",
     "src": "node_modules/ol/interaction/Draw.js",
     "isDynamicEntry": true,
     "imports": [
-      "_Feature-CgwNiFzV.js",
-      "_Pointer-CtSRwly5.js",
-      "_proj-C7ODxU8a.js",
-      "_Object-D9vq-H-y.js",
-      "_Polygon-D5AZU67P.js",
-      "_orient-DQ3tUecJ.js",
-      "_GeometryCollection-P3GihURV.js",
-      "_Vector-fcy050z4.js",
-      "_Vector-BeTMS08S.js",
-      "_BaseVector-DqdOBBqE.js"
+      "_Feature-ciulMm13.js",
+      "_Pointer-CxjuRSXQ.js",
+      "_proj-gyuQdyoq.js",
+      "_Object-CpHIu4cR.js",
+      "_Polygon-FGgdkcsf.js",
+      "_orient-4pMxqjqM.js",
+      "_GeometryCollection-Ck1Gdd73.js",
+      "_Vector-Bc8_j4hM.js",
+      "_Vector-C0fz7MEI.js",
+      "_BaseVector-DKBdvYnx.js"
     ]
   },
   "node_modules/ol/ol.css": {

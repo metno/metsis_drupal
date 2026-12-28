@@ -1,0 +1,2 @@
+import{a}from"./preact-BCArq0aE.js";import r,{createBox as n}from"./Draw-BgpWNlgQ.js";import{t}from"./Vector-Bc8_j4hM.js";import{c,t as e}from"./Vector-C0fz7MEI.js";var o=({mapInstance:o,onBboxDrawn:s})=>(a(()=>{if(!o)return;let a=new e({strategy:c}),i=new t({source:a});o.addLayer(i);let l=new r({source:a,type:`Circle`,geometryFunction:n()});return o.addInteraction(l),l.on(`drawend`,a=>{s(a.feature.getGeometry().getExtent())}),()=>{o.removeInteraction(l),o.removeLayer(i)}},[o]),null);export{o as default};
+//# sourceMappingURL=BoundingBoxDrawer-DAUDbCCX.js.map

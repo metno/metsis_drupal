@@ -627,6 +627,7 @@ display:
         type: metsis_search_row
         options:
           show_operations: true
+          show_related_collection: false
           style: default
           datacenter_name_fallback: long
           project_name_fallback: long
