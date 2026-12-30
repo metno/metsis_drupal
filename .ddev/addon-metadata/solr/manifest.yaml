@@ -1,7 +1,7 @@
 name: solr
 repository: ddev/ddev-solr
-version: 0.8.1
-install_date: "2026-08-31T16:11:09+02:00"
+version: 0.10.0
+install_date: "2026-12-30T14:51:13+01:00"
 project_files:
     - commands/solr/
     - commands/host/solr-admin
