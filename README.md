@@ -50,6 +50,9 @@ After installation, configure **Configuration → METNO → METSIS Drupal**
 at `/admin/config/metno/metsis-drupal` and open `/metsis/search`.
 Fresh installations grant metadata export access to both anonymous and
 authenticated users; existing role permissions are not changed by updates.
+Existing installations should follow the
+[legacy GeoJSON processor upgrade instructions](docs/installation.md#5-optional-extensions-and-upgrades)
+before deploying its removal.
 
 ## 4. Functionality and documentation
 

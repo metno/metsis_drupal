@@ -10,6 +10,7 @@ declare(strict_types=1);
 use Drupal\user\Entity\Role;
 use Drupal\metsis_drupal\MetsisConstants;
 use Drupal\Core\Extension\ModuleWeight;
+use Drupal\Core\Utility\UpdateException;
 
 /**
  * Implements hook_install().
@@ -148,5 +149,57 @@ function metsis_drupal_update_11004(): void {
   }
   if ($changed_ids !== []) {
     \Drupal::entityTypeManager()->getStorage('view')->resetCache($changed_ids);
+  }
+}
+
+/**
+ * Removes the retired GeoJSON field processor and stale test View fields.
+ */
+function metsis_drupal_update_11005(): void {
+  $config_factory = \Drupal::configFactory();
+  $index_names = $config_factory->listAll('search_api.index.');
+
+  // Check all indexes before changing any configuration.
+  foreach ($index_names as $name) {
+    foreach ($config_factory->get($name)->get('field_settings') ?? [] as $id => $field) {
+      if (in_array('metsis_drupal_geojson_field', explode(':', $field['property_path'] ?? ''), TRUE)) {
+        throw new UpdateException("Remove or migrate the legacy GeoJSON property field '$id' from $name before running this update.");
+      }
+    }
+  }
+
+  $changed_indexes = [];
+  foreach ($index_names as $name) {
+    $config = $config_factory->getEditable($name);
+    $processors = $config->get('processor_settings') ?? [];
+    if (array_key_exists('solr_geojson_field_transformer', $processors)) {
+      unset($processors['solr_geojson_field_transformer']);
+      $config->set('processor_settings', $processors)->save();
+      $changed_indexes[] = substr($name, strlen('search_api.index.'));
+    }
+  }
+  if ($changed_indexes !== []) {
+    \Drupal::entityTypeManager()->getStorage('search_api_index')->resetCache($changed_indexes);
+  }
+
+  $view = $config_factory->getEditable('views.view.metsis_search_ajax');
+  if ($view->isNew()) {
+    return;
+  }
+  $displays = $view->get('display') ?? [];
+  $changed = FALSE;
+  foreach ($displays as &$display) {
+    foreach ($display['display_options']['fields'] ?? [] as $id => $field) {
+      if (($field['table'] ?? '') === 'search_api_index_metsis'
+        && in_array($field['field'] ?? '', ['geospatial_bounds', 'metsis_drupal_geojson_field'], TRUE)) {
+        unset($display['display_options']['fields'][$id]);
+        $changed = TRUE;
+      }
+    }
+  }
+  unset($display);
+  if ($changed) {
+    $view->set('display', $displays)->save();
+    \Drupal::entityTypeManager()->getStorage('view')->resetCache(['metsis_search_ajax']);
   }
 }

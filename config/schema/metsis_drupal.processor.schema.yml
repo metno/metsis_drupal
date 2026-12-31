@@ -1,11 +1,3 @@
-search_api.property_configuration.metsis_drupal_geojson_field:
-  type: mapping
-  label: "GeoJSON field transformer"
-  mapping:
-    geojson_field_value:
-      type: string
-      label: "Default feild for GeoJSON transformer"
-
 plugin.plugin_configuration.search_api_processor.metsis_highlight:
   type: search_api.default_processor_configuration
   label: 'Highlight processor configuration'

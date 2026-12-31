@@ -1,7 +1,7 @@
 name: ddev-selenium-standalone-chrome
 repository: ddev/ddev-selenium-standalone-chrome
-version: 2.2.1
-install_date: "2026-10-11T01:44:40+02:00"
+version: 2.3.1
+install_date: "2026-12-30T14:51:10+01:00"
 project_files:
     - docker-compose.selenium-chrome.yaml
     - config.selenium-standalone-chrome.yaml

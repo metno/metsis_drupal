@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\metsis_drupal\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\Core\Utility\UpdateException;
 use Drupal\views\Entity\View;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -166,6 +167,87 @@ final class MetsisMapUpdateTest extends KernelTestBase {
     }
     metsis_drupal_update_11004();
     self::assertEquals($expected, $this->config('views.view.related_collection_test')->get('display'));
+  }
+
+  /**
+   * Tests removal of the obsolete processor and test View fields.
+   */
+  public function testLegacyGeoJsonUpdate(): void {
+    \Drupal::moduleHandler()->loadInclude('metsis_drupal', 'install');
+    self::assertNull($this->container->get('plugin.manager.search_api.processor')->getDefinition('solr_geojson_field_transformer', FALSE));
+    metsis_drupal_update_11005();
+
+    $processors = [
+      'geojson_transformer' => ['weights' => ['postprocess_query' => 3]],
+      'solr_geojson_field_transformer' => ['weights' => ['preprocess_query' => 0]],
+    ];
+    $index = [
+      'id' => 'metsis',
+      'processor_settings' => $processors,
+      'field_settings' => ['geometry_geojson' => ['property_path' => 'geometry_geojson']],
+    ];
+    $this->config('search_api.index.metsis')->setData($index)->save();
+    $this->config('search_api.index.another')->setData($index)->save();
+    $other = ['id' => 'unaffected', 'processor_settings' => ['geojson_transformer' => []]];
+    $this->config('search_api.index.unaffected')->setData($other)->save();
+
+    $old = ['table' => 'search_api_index_metsis', 'field' => 'geospatial_bounds', 'plugin_id' => 'search_api'];
+    $old_geojson = [
+      'table' => 'search_api_index_metsis',
+      'field' => 'metsis_drupal_geojson_field',
+      'plugin_id' => 'search_api',
+    ];
+    $keep = ['table' => 'search_api_index_metsis', 'field' => 'bbox', 'plugin_id' => 'search_api'];
+    $same_name_other_table = ['table' => 'other_table', 'field' => 'geospatial_bounds', 'plugin_id' => 'search_api'];
+    $displays = [
+      'default' => ['display_plugin' => 'default', 'display_options' => ['fields' => [
+        'old' => $old,
+        'geo' => $old_geojson,
+        'bbox' => $keep,
+        'other' => $same_name_other_table,
+      ]]],
+      'inherited' => ['display_plugin' => 'page', 'display_options' => []],
+      'override' => [
+        'display_plugin' => 'page',
+        'display_options' => ['fields' => ['geo' => $old_geojson, 'bbox' => $keep]],
+      ],
+    ];
+    $this->config('views.view.metsis_search_ajax')->set('display', $displays)->save();
+    $this->config('views.view.other')->set('display', $displays)->save();
+
+    metsis_drupal_update_11005();
+    unset($index['processor_settings']['solr_geojson_field_transformer']);
+    self::assertEquals($index, $this->config('search_api.index.metsis')->getRawData());
+    self::assertEquals($index, $this->config('search_api.index.another')->getRawData());
+    self::assertEquals($other, $this->config('search_api.index.unaffected')->getRawData());
+    $expected = $displays;
+    unset($expected['default']['display_options']['fields']['old'], $expected['default']['display_options']['fields']['geo'], $expected['override']['display_options']['fields']['geo']);
+    self::assertSame($expected, $this->config('views.view.metsis_search_ajax')->get('display'));
+    self::assertSame($displays, $this->config('views.view.other')->get('display'));
+    metsis_drupal_update_11005();
+    self::assertEquals($index, $this->config('search_api.index.metsis')->getRawData());
+    self::assertSame($expected, $this->config('views.view.metsis_search_ajax')->get('display'));
+  }
+
+  /**
+   * Tests configured legacy properties stop the update without changes.
+   */
+  public function testLegacyGeoJsonUpdateRejectsConfiguredField(): void {
+    \Drupal::moduleHandler()->loadInclude('metsis_drupal', 'install');
+    $index = [
+      'processor_settings' => ['solr_geojson_field_transformer' => []],
+      'field_settings' => ['alias' => ['property_path' => 'metsis_drupal_geojson_field']],
+    ];
+    $this->config('search_api.index.metsis')->setData($index)->save();
+    try {
+      metsis_drupal_update_11005();
+      self::fail('A configured legacy field must stop the update.');
+    }
+    catch (UpdateException $exception) {
+      self::assertStringContainsString('alias', $exception->getMessage());
+      self::assertStringContainsString('search_api.index.metsis', $exception->getMessage());
+    }
+    self::assertEquals($index, $this->config('search_api.index.metsis')->getRawData());
   }
 
 }

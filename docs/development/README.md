@@ -25,6 +25,16 @@ Drush is not on PATH. Never edit generated dependencies under `web/core`,
 `web/modules/contrib`, `vendor`, or `node_modules`.
 Export only intentional configuration changes.
 
+The historical [`simple_metsis_documents.json`](../../tests/assets/simple_metsis_documents.json)
+contains sample Solr documents used by a notebook, not by the tracked automated
+test suite. Its `geospatial_bounds` values include WKT geometry examples and
+its `bbox` values are envelopes; it contains neither `geospatial_bounds3d`
+nor `geometry_geojson`. It is not a current-schema import or spatial-filter
+test fixture. Browser tests use a mock backend, and GeoJSON processor unit
+tests provide their own inline geometry. Current spatial filtering uses the
+configured `bbox` or `geospatial_bounds3d` field, while result maps use
+`geometry_geojson`; renaming the historical field does not test those paths.
+
 **Existing VS Code/Copilot history must be migrated before restarting or
 recreating the container.** Follow the [history storage guide](vscode-history.md)
 before any such operation. Local DDEV customizations are not all tracked and

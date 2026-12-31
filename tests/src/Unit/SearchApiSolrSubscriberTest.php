@@ -66,6 +66,7 @@ final class SearchApiSolrSubscriberTest extends UnitTestCase {
       return;
     }
     $status = $inactive ? 'Inactive' : 'Active';
+    self::assertContains('geometry_geojson', $solr->getFields());
     self::assertSame('metadata_status:' . $status, $solr->getFilterQuery('active_filter')->getQuery());
     if ($flat) {
       self::assertNotContains('total_children:[subquery]', $solr->getFields());

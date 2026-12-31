@@ -1,7 +1,7 @@
 name: ddev-playwright-mcp
 repository: trebormc/ddev-playwright-mcp
-version: v1.0.58
-install_date: "2026-10-09T12:00:46+02:00"
+version: v1.0.62
+install_date: "2026-12-30T14:51:09+01:00"
 project_files:
     - docker-compose.playwright-mcp.yaml
 global_files: []
