@@ -62,4 +62,19 @@ final class MetsisInstallConfigurationTest extends UnitTestCase {
     self::assertTrue($autocomplete['search_settings']['views:metsis_search']['displays']['default']);
   }
 
+  /**
+   * Tests fresh configuration uses the current geometry processor.
+   */
+  public function testGeoJsonConfiguration(): void {
+    $root = dirname(__DIR__, 3);
+    $index = (new FileStorage($root . '/config/install'))->read('search_api.index.metsis');
+    self::assertArrayNotHasKey('solr_geojson_field_transformer', $index['processor_settings']);
+    self::assertArrayHasKey('geojson_transformer', $index['processor_settings']);
+    $view = (new FileStorage($root . '/tests/metsis_components_tests/config/install'))->read('views.view.metsis_search_ajax');
+    $fields = $view['display']['default']['display_options']['fields'];
+    self::assertArrayNotHasKey('geospatial_bounds', $fields);
+    self::assertArrayNotHasKey('metsis_drupal_geojson_field', $fields);
+    self::assertArrayHasKey('bbox', $fields);
+  }
+
 }

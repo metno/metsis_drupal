@@ -623,10 +623,6 @@ processor_settings:
   solr_date_range:
     weights:
       preprocess_index: 0
-  solr_geojson_field_transformer:
-    weights:
-      postprocess_query: 0
-      preprocess_query: 0
 tracker_settings:
   default:
     indexing_order: fifo

@@ -199,13 +199,6 @@ class SearchApiSolrSubscriber implements EventSubscriberInterface {
             'query' => '{!tag=parent_child_filter}-isChild:true',
           ]);
         }
-        // Handle geojson field transformation.
-        if ($geofield_transformer = $query->getOption('metsis_drupal_geojson_field')) {
-          $solarium_query->removeField('metsis_drupal_geojson_field');
-          $solarium_query->addField('metsis_drupal_geojson_field:[geo f=' . $geofield_transformer . ' w=GeoJSON]');
-
-        }
-
         // Handle bbox filter.
         if ($bbox_filter = $query->getOption('metsis_bbox_filter')) {
           $solarium_query->addFilterQuery([

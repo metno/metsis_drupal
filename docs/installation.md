@@ -127,5 +127,17 @@ vendor/bin/drush config:status
 
 Update `11001` migrates legacy block exclusions; `11002` adds the original
 search View's managed map without replacing custom map areas; `11003` enables
-the sidebar display extender while preserving other extenders.
+the sidebar display extender while preserving other extenders. Update `11005`
+removes the retired `solr_geojson_field_transformer` from active Search API
+indexes and obsolete fields from the optional `metsis_search_ajax` test View.
+
+Before deploying this removal, inspect the `field_settings` of each Search API
+index for `property_path: metsis_drupal_geojson_field`. If present, migrate or
+remove that configured field and its consumers first; the update stops rather
+than deleting it. Custom consumers of the old processor's result-set
+`geojson_feature_collection` extra data also need migration. The separate
+`geojson_transformer` and its `geometry_geojson` map output remain supported.
+Run database updates before importing configuration that depends on this
+change. Remove the retired processor and field references from managed
+configuration exports so a later import does not restore them.
 Review configuration differences and export only intentional changes.
